@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sng_thatdaygated",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":86.65413,
+  "exportDir":"",
+  "name":"sng_thatdaygated",
+  "parent":{
+    "name":"Mini #1",
+    "path":"folders/Songs/Mini #1.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sng_thatdaygated.wav",
+  "volume":1.0,
+}
