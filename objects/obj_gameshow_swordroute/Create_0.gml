@@ -18,6 +18,7 @@ newcolor = screencolor;
 screenalpha = 0.5;
 colorchange = 0;
 colorchangetime = 5;
+char_light = 0.35;   // how lit characters are: 0 = as dark as the room, 1 = full brightness
 
 draw_rim = false;          // only needed if something slides out past the right edge of the screen
 reflect = [];              // instances that get the Ch3 floor reflection (e.g. [obj_ramb])

@@ -1,0 +1,1 @@
+if (!tv_reflect) draw_char(x, y, 1, c_white, 1);

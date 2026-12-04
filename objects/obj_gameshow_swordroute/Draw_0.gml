@@ -29,9 +29,14 @@ if (draw_rim) draw_sprite_ext(spr_gameshow_tvRim_sidemarker, 0, x + 214, y - 104
 // 5. Characters standing in front of the TV, with the Ch3 reflection
 for (var i = 0; i < array_length(reflect); i++) {
     with (reflect[i]) {
-        draw_self();
-        draw_sprite_ext(sprite_index, image_index, x, y + 2, image_xscale, image_yscale, image_angle, c_gray, 1);
-        draw_sprite_ext(sprite_index, image_index, x, y + sprite_height * 2 - 4, image_xscale, -image_yscale, image_angle, c_black, 0.8);
+        if (variable_instance_exists(id, "draw_char")) {
+            draw_char(x, y,  1, c_white, 1);
+            draw_char(x, y, -1, c_black, 0.8);
+        } else {
+            draw_self();
+            draw_sprite_ext(sprite_index, image_index, x, y + 2, image_xscale, image_yscale, image_angle, c_gray, 1);
+            draw_sprite_ext(sprite_index, image_index, x, y + sprite_height * 2 - 4, image_xscale, -image_yscale, image_angle, c_black, 0.8);
+        }
     }
 }
 

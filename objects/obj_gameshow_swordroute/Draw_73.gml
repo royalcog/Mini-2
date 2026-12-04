@@ -39,6 +39,22 @@ draw_set_colour(c_white);
 draw_set_alpha(1);
 draw_rectangle(x - 192 - _vx, y - 208 - _vy, x + 191 - _vx, y + 79 - _vy, false);
 
+// Characters get one even light level, so no light edges cut across them
+var _base = merge_colour(c_white, dark_col, dark_alpha);
+var _cl   = merge_colour(_base, c_white, char_light * _f);
+
+gpu_set_fog(true, _cl, 0, 0);   // draws sprites as a solid colour
+for (var i = 0; i < array_length(reflect); i++) {
+    with (reflect[i]) {
+        if (variable_instance_exists(id, "draw_char")) {
+            draw_char(x - _vx, y - _vy, 1, c_white, 1);
+        } else {
+            draw_sprite_ext(sprite_index, image_index, x - _vx, y - _vy, image_xscale, image_yscale, image_angle, c_white, 1);
+        }
+    }
+}
+gpu_set_fog(false, c_white, 0, 0);
+
 surface_reset_target();
 
 // Multiply the room by the light map
