@@ -202,7 +202,6 @@
     {"$GMFolder":"","%Name":"Standing","folderPath":"folders/Sprites/Characters/Gerson/Standing.yy","name":"Standing","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Armor","folderPath":"folders/Sprites/Characters/Gerson/Standing/Armor.yy","name":"Armor","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Normal","folderPath":"folders/Sprites/Characters/Gerson/Standing/Normal.yy","name":"Normal","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Ramb","folderPath":"folders/Sprites/Characters/Ramb.yy","name":"Ramb","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Jevil","folderPath":"folders/Sprites/Characters/Jevil.yy","name":"Jevil","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"King","folderPath":"folders/Sprites/Characters/King.yy","name":"King","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Battle","folderPath":"folders/Sprites/Characters/King/Battle.yy","name":"Battle","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -233,6 +232,7 @@
     {"$GMFolder":"","%Name":"Platforming","folderPath":"folders/Sprites/Characters/Ralsei/Platforming.yy","name":"Platforming","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Fireball","folderPath":"folders/Sprites/Characters/Ralsei/Platforming/Fireball.yy","name":"Fireball","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sitting","folderPath":"folders/Sprites/Characters/Ralsei/Sitting.yy","name":"Sitting","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Ramb","folderPath":"folders/Sprites/Characters/Ramb.yy","name":"Ramb","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rudy","folderPath":"folders/Sprites/Characters/Rudy.yy","name":"Rudy","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Spamton","folderPath":"folders/Sprites/Characters/Spamton.yy","name":"Spamton","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Susie","folderPath":"folders/Sprites/Characters/Susie.yy","name":"Susie","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -297,6 +297,7 @@
   },
   "name":"Mini 2",
   "resources":[
+    {"id":{"name":"fnt_8bit","path":"fonts/fnt_8bit/fnt_8bit.yy",},},
     {"id":{"name":"fnt_determination","path":"fonts/fnt_determination/fnt_determination.yy",},},
     {"id":{"name":"fnt_greaterdetermination","path":"fonts/fnt_greaterdetermination/fnt_greaterdetermination.yy",},},
     {"id":{"name":"fnt_talkbox","path":"fonts/fnt_talkbox/fnt_talkbox.yy",},},

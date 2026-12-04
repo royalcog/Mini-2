@@ -185,7 +185,6 @@
     {"name":"Standing","order":11,"path":"folders/Sprites/Characters/Gerson/Standing.yy",},
     {"name":"Armor","order":19,"path":"folders/Sprites/Characters/Gerson/Standing/Armor.yy",},
     {"name":"Normal","order":20,"path":"folders/Sprites/Characters/Gerson/Standing/Normal.yy",},
-    {"name":"Ramb","order":25,"path":"folders/Sprites/Characters/Ramb.yy",},
     {"name":"Jevil","order":9,"path":"folders/Sprites/Characters/Jevil.yy",},
     {"name":"King","order":16,"path":"folders/Sprites/Characters/King.yy",},
     {"name":"Battle","order":15,"path":"folders/Sprites/Characters/King/Battle.yy",},
@@ -214,6 +213,7 @@
     {"name":"Platforming","order":31,"path":"folders/Sprites/Characters/Ralsei/Platforming.yy",},
     {"name":"Fireball","order":5,"path":"folders/Sprites/Characters/Ralsei/Platforming/Fireball.yy",},
     {"name":"Sitting","order":5,"path":"folders/Sprites/Characters/Ralsei/Sitting.yy",},
+    {"name":"Ramb","order":25,"path":"folders/Sprites/Characters/Ramb.yy",},
     {"name":"Rudy","order":23,"path":"folders/Sprites/Characters/Rudy.yy",},
     {"name":"Spamton","order":10,"path":"folders/Sprites/Characters/Spamton.yy",},
     {"name":"Susie","order":3,"path":"folders/Sprites/Characters/Susie.yy",},
@@ -266,6 +266,7 @@
     {"name":"Tilesets","order":4,"path":"folders/Tilesets.yy",},
   ],
   "ResourceOrderSettings":[
+    {"name":"fnt_8bit","order":3,"path":"fonts/fnt_8bit/fnt_8bit.yy",},
     {"name":"fnt_greaterdetermination","order":2,"path":"fonts/fnt_greaterdetermination/fnt_greaterdetermination.yy",},
     {"name":"fnt_talkbox","order":1,"path":"fonts/fnt_talkbox/fnt_talkbox.yy",},
     {"name":"obj_acid_drink","order":18,"path":"objects/obj_acid_drink/obj_acid_drink.yy",},

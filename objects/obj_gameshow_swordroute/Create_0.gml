@@ -49,3 +49,16 @@ tv_set_dark = function(_target, _speed = 0.02) {
     dark_target = _target;
     dark_speed  = _speed;
 };
+
+eram_text = "";
+
+screen_draw = function(w, h) {
+    if (eram_text == "") return;
+    draw_set_font(fnt_8bit);
+    draw_set_halign(fa_center);
+    draw_set_valign(fa_middle);
+    draw_set_colour(c_white);
+    draw_text_transformed(w / 2, h / 2, eram_text, 0.25, 0.25, 0);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+};

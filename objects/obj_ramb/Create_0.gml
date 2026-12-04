@@ -1,9 +1,17 @@
 scale = 2;
 
-head_sprite = spr_ramb_head_happy_front;
-head_index  = 0;
-body_sprite = spr_ramb_body_front;
-body_index  = 0;
+face = "back";        // "front" or "back" (back = facing the TV)
+head_index = 0;
+body_index = 0;
+
+// Sprite pairs per facing. Add new expressions here as they come in.
+heads = {
+    happy: { front: spr_ramb_head_happy_front, back: spr_ramb_head_happy_back }
+};
+bodies = { front: spr_ramb_body_front, back: spr_ramb_body_back };
+expression = "happy";
+
+tv_reflect = true;
 
 tv_reflect = true;   // the TV draws him (with reflection), so his own Draw stays quiet
 
@@ -16,9 +24,13 @@ draw_char = function(_x, _y, _flip, _col, _alpha) {
     // Offsets are the top-left of each piece in art pixels, relative to his feet.
     // Head goes first so the collar's outline sits over the chin.
     // Body first, head on top (matches Ch3)
+    var _head = heads[$ expression][$ face];
+    var _body = bodies[$ face];
+
+    // Body first, head on top (same join for front and back)
     var _parts = [
-        [body_sprite, body_index, -11.5, -13],
-        [head_sprite, head_index, -13.5, -32]
+        [_body, body_index, -11.5, -13],
+        [_head, head_index, -11.5, -32]
     ];
 
     for (var i = 0; i < 2; i++) {
