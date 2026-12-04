@@ -1,6 +1,6 @@
 {
   "$GMProject":"v1",
-  "%Name":"Mini 1",
+  "%Name":"Mini 2",
   "AudioGroups":[
     {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
@@ -292,7 +292,7 @@
   "MetaData":{
     "IDEVersion":"2024.14.4.222",
   },
-  "name":"Mini 1",
+  "name":"Mini 2",
   "resources":[
     {"id":{"name":"fnt_determination","path":"fonts/fnt_determination/fnt_determination.yy",},},
     {"id":{"name":"fnt_greaterdetermination","path":"fonts/fnt_greaterdetermination/fnt_greaterdetermination.yy",},},
