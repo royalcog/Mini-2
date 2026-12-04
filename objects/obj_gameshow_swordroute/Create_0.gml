@@ -3,8 +3,8 @@ image_yscale = 2;
 
 // Center in the view (Ch3's layout is centered on a 640x480 view)
 var cam = view_camera[0];
-x = camera_get_view_x(cam) + camera_get_view_width(cam) / 2;
-y = camera_get_view_y(cam) + camera_get_view_height(cam) / 2;
+x = floor(camera_get_view_x(cam) + camera_get_view_width(cam) / 2);
+y = floor(camera_get_view_y(cam) + camera_get_view_height(cam) / 2);
 
 // Screen hole (native res 192x144, drawn at 2x)
 screen_w = 192;
@@ -13,7 +13,7 @@ screen_surf = -1;
 screen_draw = undefined;   // function(w, h) { ... } draws the screen's content
 
 // Glow, same behaviour as Ch3
-screencolor = make_color_rgb(255, 124, 124);
+screencolor = make_color_rgb(150, 175, 255);   // cool CRT blue-white
 newcolor = screencolor;
 screenalpha = 0.5;
 colorchange = 0;
@@ -26,4 +26,25 @@ tv_set_color = function(_col, _time = 5) {
     newcolor = _col;
     colorchangetime = _time;
     colorchange = _time;
+};
+
+// Room darkness (lights off, TV is the only light)
+dark_surf      = -1;
+dark_col       = make_color_rgb(20, 22, 40);   // the colour the room sinks toward (blue-black)
+dark_alpha     = 0.75;                         // 0 = lights on, 1 = fully dark
+dark_target    = 0.75;
+dark_speed     = 0.02;
+
+light_rx       = 340;                          // size of the light pool around the screen
+light_ry       = 260;
+light_strength = 0.6;                          // brightness of the pool
+light_tint     = 0.35;                         // how much the pool takes the screen's colour
+
+flicker     = true;
+flicker_t   = 0;
+flicker_dip = 0;
+
+tv_set_dark = function(_target, _speed = 0.02) {
+    dark_target = _target;
+    dark_speed  = _speed;
 };
