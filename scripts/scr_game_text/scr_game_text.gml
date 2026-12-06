@@ -38,7 +38,53 @@ function scr_game_text(_text_id)
 			scr_text("It's all a game, Ramb.", "eram");
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_in(150);
-			}, 0);
+			}, 60);
+		break;
+		
+		case "self_3":
+			scr_text("* You don't know what you're on about.", "ramb");
+			scr_text("* You", "ramb");
+				scr_text_interrupt();
+			scr_text("I don't know?", "eram");
+			scr_text("Have you SEEN your predicament?", "eram");
+			scr_text("Do you understand what you've put yourself... put US into?", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* It ain't my fault.", "ramb");
+			scr_text("Oh, plugboy...", "eram");
+			scr_text("Who else is there to blame here?", "eram");
+			scr_text("* The lot of you wanted me to", "ramb");
+				scr_text_interrupt();
+			scr_text("The whining, the complaining!", "eram");
+			scr_text("Listen here, plugboy.", "eram");
+			scr_text("You're going to do it. This is not a debate.", "eram");
+			scr_text("You know the alternate path.", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* I won't do it.|* I can't.|* You can't make me.", "ramb");
+			scr_text("Just because you're obsessed with Kris doesn't mean that", "eram");
+				scr_text_interrupt();
+			scr_text("* This ain't just about Kris!", "ramb");
+			scr_text("* Can't you see?", "ramb");
+			scr_text("* What's the mantle even gonna DO", "ramb");
+				scr_text_interrupt();
+			scr_text("It will do what its purpose is meant for.", "eram");
+			scr_text("* What does that even mean???", "ramb");
+			scr_text("...", "eram");
+			scr_text("You don't seem to see the full picture here.", "eram");
+			scr_text("It'll all work out. The family can be as it was.", "eram");
+			scr_text("Oh, how the family can truly be together for the holidays!", "eram");
+			scr_text("A winter wonderland's worth of planning, come to life!", "eram");
+			scr_text("Don't you enjoy it? This game that we play?", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* Listen, any second Tenna will come in here, I need to", "ramb");
+				scr_text_interrupt();
+			scr_text("* Ramb! We have a situation!", "tenna");
+			scr_text("* ...", "ramb");
+			scr_text("Off to your duties, Ramb.", "eram");
+			scr_text("And I will be off to mine.", "eram");
+			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				with (obj_gameshow_swordroute) tv_fade_out(90);
+			}, 30);
 		break;
 /*
 

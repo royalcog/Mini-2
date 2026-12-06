@@ -87,7 +87,7 @@ screen_draw = function(w, h) {
         with (obj_textbox) {
             if (variable_instance_exists(id, "on_tv") && on_tv[page]) {
                 _full  = text[page];
-                _shown = floor(text_cutoff[page] != noone ? min(draw_char, text_cutoff[page]) : draw_char);
+                _shown = ceil(text_cutoff[page] != noone ? min(draw_char, text_cutoff[page]) : draw_char);
             }
         }
     }
@@ -126,7 +126,7 @@ blackout        = 1;
 blackout_target = 1;
 blackout_frames = 150;   // how long the fade-in takes (60 = 1 second)
 
-tv_fade_in = function(_frames = 150) {
+tv_fade_out = function(_frames = 90) {
     blackout_frames = _frames;
-    blackout_target = 0;
+    blackout_target = 1;
 };

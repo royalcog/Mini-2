@@ -1186,6 +1186,14 @@ function scr_obj_sprite_once_on_page(_obj, _sprite, _start_image = 0)
     });
 }
 
+/// Cuts the previous line off: the moment its last letter types, it jumps to the next page (no Z)
+function scr_text_interrupt()
+{
+    var _p = global.page_number - 1;
+    text_cutoff[_p] = string_length(text[_p]);
+    cutoff_skip[_p] = true;
+}
+
 /// @param text
 /// @param [character]
 /// @param [index]

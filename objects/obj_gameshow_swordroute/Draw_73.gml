@@ -65,17 +65,19 @@ if (blackout > 0) {
     draw_rectangle(0, 0, _vw, _vh, false);
     draw_set_alpha(1);
 
+    // The screen opening stays visible (only Eram's text shows on it)
     draw_set_colour(c_white);
     draw_rectangle(x - 192 - _vx, y - 208 - _vy, x + 191 - _vx, y + 79 - _vy, false);
 
-    // Characters overlapping the screen edge (Ramb's head) stay blacked out too
-    gpu_set_fog(true, c_black, 0, 0);
+    // Characters overlapping the screen edge: redraw them at their normal light,
+    // faded by exactly the same amount as everything else (one pass, not two)
+    gpu_set_fog(true, merge_colour(_cl, c_black, blackout), 0, 0);
     for (var i = 0; i < array_length(reflect); i++) {
         with (reflect[i]) {
             if (variable_instance_exists(id, "draw_char")) {
-                draw_char(x - _vx, y - _vy, 1, c_white, other.blackout);
+                draw_char(x - _vx, y - _vy, 1, c_white, 1);
             } else {
-                draw_sprite_ext(sprite_index, image_index, x - _vx, y - _vy, image_xscale, image_yscale, image_angle, c_white, other.blackout);
+                draw_sprite_ext(sprite_index, image_index, x - _vx, y - _vy, image_xscale, image_yscale, image_angle, c_white, 1);
             }
         }
     }

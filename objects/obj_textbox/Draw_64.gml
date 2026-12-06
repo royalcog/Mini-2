@@ -169,8 +169,9 @@ if accept_key
     }
 }
 
-// Eram's lines: typing, pauses, blips and Z all ran above, the TV draws the text
-if (variable_instance_exists(id, "on_tv") && on_tv[page]) exit;
+// Eram's lines: typing, pauses, blips and Z all ran above, the TV draws the text.
+// Also stop here if this textbox was just closed, so it never draws a final frame.
+if (!instance_exists(id) || on_tv[page]) exit;
 
 //draw the textbox
 var _txtb_y = textbox_y;
