@@ -36,6 +36,9 @@ function scr_game_text(_text_id)
 		case "self_2":
 			scr_text("Game?", "eram");
 			scr_text("It's all a game, Ramb.", "eram");
+			scr_custom_call_after_textbox_delayed(function() {
+				with (obj_gameshow_swordroute) tv_fade_in(150);
+			}, 0);
 		break;
 /*
 

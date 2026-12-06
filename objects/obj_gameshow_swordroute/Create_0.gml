@@ -120,3 +120,13 @@ crt_split    = 1;                          // RGB fringe in room pixels: red shi
 crt_mask     = true;                       // faint diagonal phosphor pattern
 crt_mask_col = make_color_rgb(0, 13, 0);
 mask_surf    = -1;
+
+// Full blackout (only the TV text shows); fades in when blackout_target goes to 0
+blackout        = 1;
+blackout_target = 1;
+blackout_frames = 150;   // how long the fade-in takes (60 = 1 second)
+
+tv_fade_in = function(_frames = 150) {
+    blackout_frames = _frames;
+    blackout_target = 0;
+};

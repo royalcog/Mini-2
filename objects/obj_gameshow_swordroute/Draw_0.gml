@@ -41,7 +41,7 @@ if (crt_mask) {
         surface_reset_target();
     }
     gpu_set_blendmode(bm_add);
-    draw_surface(mask_surf, sx, sy);
+    draw_surface_ext(mask_surf, sx, sy, 1, 1, 0, c_white, 1 - blackout);
     gpu_set_blendmode(bm_normal);
 }
 

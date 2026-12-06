@@ -5,7 +5,10 @@ var _vw = camera_get_view_width(_cam);
 var _vh = camera_get_view_height(_cam);
 
 dark_alpha = lerp(dark_alpha, dark_target, dark_speed);
-if (dark_alpha <= 0.001) exit;
+blackout   = (blackout > blackout_target)
+    ? max(blackout_target, blackout - 1 / blackout_frames)
+    : min(blackout_target, blackout + 1 / blackout_frames);
+if (dark_alpha <= 0.001 && blackout <= 0.001) exit;
 
 // Flicker: slow pulse plus an occasional short dip
 var _f = 1;
@@ -54,6 +57,30 @@ for (var i = 0; i < array_length(reflect); i++) {
     }
 }
 gpu_set_fog(false, c_white, 0, 0);
+
+// Blackout: everything goes black except the screen itself
+if (blackout > 0) {
+    draw_set_colour(c_black);
+    draw_set_alpha(blackout);
+    draw_rectangle(0, 0, _vw, _vh, false);
+    draw_set_alpha(1);
+
+    draw_set_colour(c_white);
+    draw_rectangle(x - 192 - _vx, y - 208 - _vy, x + 191 - _vx, y + 79 - _vy, false);
+
+    // Characters overlapping the screen edge (Ramb's head) stay blacked out too
+    gpu_set_fog(true, c_black, 0, 0);
+    for (var i = 0; i < array_length(reflect); i++) {
+        with (reflect[i]) {
+            if (variable_instance_exists(id, "draw_char")) {
+                draw_char(x - _vx, y - _vy, 1, c_white, other.blackout);
+            } else {
+                draw_sprite_ext(sprite_index, image_index, x - _vx, y - _vy, image_xscale, image_yscale, image_angle, c_white, other.blackout);
+            }
+        }
+    }
+    gpu_set_fog(false, c_white, 0, 0);
+}
 
 surface_reset_target();
 
