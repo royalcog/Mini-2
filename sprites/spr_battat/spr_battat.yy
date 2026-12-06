@@ -35,8 +35,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"Battat",
-    "path":"folders/Sprites/Characters/Mikes/Battat.yy",
+    "name":"Costume",
+    "path":"folders/Sprites/Characters/Mikes/Battat/Costume.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

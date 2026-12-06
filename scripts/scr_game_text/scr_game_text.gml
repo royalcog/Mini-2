@@ -83,9 +83,7 @@ function scr_game_text(_text_id)
 			scr_text("Off to your duties, Ramb.", "eram");
 			scr_text("And I will be off to mine.", "eram");
 			scr_text("* ...", "ramb");
-			scr_custom_call_after_textbox_delayed(function() {
-				with (obj_gameshow_swordroute) tv_fade_out(90);
-			}, 30);
+			scr_tv_scene_break();
 		break;
 		
 		case "self_4":
