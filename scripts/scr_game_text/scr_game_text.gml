@@ -32,6 +32,11 @@ function scr_game_text(_text_id)
 			scr_text("* Don't do this to 'em.", "ramb");
 			scr_text("* It doesn't...", "ramb");
 		break;
+		
+		case "self_2":
+			scr_text("Game?", "eram");
+			scr_text("It's all a game, Ramb.", "eram");
+		break;
 /*
 
 */
