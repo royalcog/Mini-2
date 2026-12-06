@@ -56,7 +56,7 @@ function scr_game_text(_text_id)
 				scr_text_interrupt();
 			scr_text("The whining, the complaining!", "eram");
 			scr_text("Listen here, plugboy.", "eram");
-			scr_text("You're going to do it. This is not a debate.", "eram");
+			scr_text("You're going to do it. This is not up for debate.", "eram");
 			scr_text("You know the alternate path.", "eram");
 			scr_text("* ...", "ramb");
 			scr_text("* I won't do it.|* I can't.|* You can't make me.", "ramb");
@@ -78,6 +78,7 @@ function scr_game_text(_text_id)
 			scr_text("* Listen, any second Tenna will come in here, I need to", "ramb");
 				scr_text_interrupt();
 			scr_text("* Ramb! We have a situation!", "tenna");
+				scr_text_offscreen(1);
 			scr_text("* ...", "ramb");
 			scr_text("Off to your duties, Ramb.", "eram");
 			scr_text("And I will be off to mine.", "eram");
@@ -85,6 +86,29 @@ function scr_game_text(_text_id)
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_out(90);
 			}, 30);
+		break;
+		
+		case "self_4":
+			scr_text("* They're in Tenna's first round.", "ramb");
+			scr_text("* Hope I... set it up proper for him.", "ramb");
+			scr_text("Did you remove the... artifacts?", "eram");
+			scr_text("* Yeah, well...", "ramb");
+			scr_text("* You wanted Kris to come in here, so...", "ramb");
+			scr_text("* Had to make do.", "ramb");
+			scr_text("Good.", "eram");
+			scr_text("Not perfect, however, but...", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* Kris will be here soon, assuming they get T-Rank.", "ramb");
+			scr_text("Have you seen to", "eram");
+				scr_text_interrupt();
+			scr_text("* Yes, I've seen to it.", "ramb");
+			scr_text("* I'm... I'm not too keen on messin' with the games, y'know...", "ramb");
+			scr_text("You did what was necessary.", "eram");
+			scr_text("* Heh.|* \"Necessary.\"|* Wouldn't go THAT far.", "ramb");
+			scr_text("Necessary for you, yes.", "eram");
+			scr_text("Just keep at it.", "eram");
+			scr_text("* ...", "ramb");
+			scr_tv_scene_break();
 		break;
 /*
 

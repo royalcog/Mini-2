@@ -5,6 +5,8 @@ function scr_set_defaults_for_text()
 	line_break_offset[global.page_number] = 0;
 	freeze_anim_on_finish[global.page_number] = false;
 	on_tv[global.page_number] = false;
+	offscreen_side[global.page_number] = 0;
+	offscreen_y[global.page_number]    = 0.4;
 	
 		//variables for every letter/character
 	for (var c = 0; c < 500; c++)
@@ -1192,6 +1194,36 @@ function scr_text_interrupt()
     var _p = global.page_number - 1;
     text_cutoff[_p] = string_length(text[_p]);
     cutoff_skip[_p] = true;
+}
+
+/// Soundwaves from the edge of the screen while this line types (speaker is offscreen)
+/// _side: 1 = right edge, -1 = left edge.  _y_frac: height on screen, 0 = top, 1 = bottom
+function scr_text_offscreen(_side = 1, _y_frac = 0.4)
+{
+    offscreen_side[global.page_number - 1] = _side;
+    offscreen_y[global.page_number - 1]    = _y_frac;
+}
+
+/// Scene break on the TV: fade out, hold black, fade back in.
+/// The next case still starts on Z, but only once the fade-in is done.
+/// (all in frames: 60 = 1 second)
+function scr_tv_scene_break(_hold = 150, _out = 90, _in = 90, _lead = 30)
+{
+    global.cutscene_lock = true;   // Z can't start the next case during the break
+
+    scr_custom_call_after_textbox_delayed(method({ f: _out }, function() {
+        var _f = f;
+        with (obj_gameshow_swordroute) tv_fade_out(_f);
+    }), _lead);
+
+    scr_custom_call_after_textbox_delayed(method({ f: _in }, function() {
+        var _f = f;
+        with (obj_gameshow_swordroute) tv_fade_in(_f);
+    }), _lead + _out + _hold);
+
+    scr_custom_call_after_textbox_delayed(function() {
+        global.cutscene_lock = false;
+    }, _lead + _out + _hold + _in);
 }
 
 /// @param text

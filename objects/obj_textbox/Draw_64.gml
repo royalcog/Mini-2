@@ -173,6 +173,50 @@ if accept_key
 // Also stop here if this textbox was just closed, so it never draws a final frame.
 if (!instance_exists(id) || on_tv[page]) exit;
 
+// Offscreen speaker: soundwave arcs pulsing in from the side of the screen
+if (offscreen_side[page] != 0)
+{
+    var _side   = offscreen_side[page];
+    var _gw     = display_get_gui_width();
+    var _gh     = display_get_gui_height();
+    var _cx     = (_side > 0) ? _gw + 20 : -20;     // arcs centre just past the edge
+    var _cy     = _gh * offscreen_y[page];
+    var _base   = (_side > 0) ? 180 : 0;            // arcs open toward the middle of the screen
+    var _col    = col_1[0, page];                   // speaker's text colour
+    var _life   = 40;                               // frames each arc lives
+
+    // a new arc every 14 frames while letters are typing
+    if (draw_char < text_length[page])
+    {
+        wave_timer--;
+        if (wave_timer <= 0) { array_push(waves, 0); wave_timer = 14; }
+    }
+
+    draw_set_colour(_col);
+    for (var w = array_length(waves) - 1; w >= 0; w--)
+    {
+        waves[w]++;
+        if (waves[w] > _life) { array_delete(waves, w, 1); continue; }
+
+        var _t = waves[w] / _life;
+        var _r = 30 + _t * 50;                      // grows outward
+        draw_set_alpha(1 - _t);                     // and fades
+
+        for (var a = -36; a < 36; a += 6)
+        {
+            draw_line_width(
+                _cx + lengthdir_x(_r, _base + a),     _cy + lengthdir_y(_r, _base + a),
+                _cx + lengthdir_x(_r, _base + a + 6), _cy + lengthdir_y(_r, _base + a + 6), 3);
+        }
+    }
+    draw_set_alpha(1);
+    draw_set_colour(c_white);
+}
+else
+{
+    waves = [];
+}
+
 //draw the textbox
 var _txtb_y = textbox_y;
 txtb_spr_w = sprite_get_width(txtb_spr[page]);

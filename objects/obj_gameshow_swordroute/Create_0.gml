@@ -126,6 +126,11 @@ blackout        = 1;
 blackout_target = 1;
 blackout_frames = 150;   // how long the fade-in takes (60 = 1 second)
 
+tv_fade_in = function(_frames = 150) {
+    blackout_frames = _frames;
+    blackout_target = 0;
+};
+
 tv_fade_out = function(_frames = 90) {
     blackout_frames = _frames;
     blackout_target = 1;
