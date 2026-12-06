@@ -50,15 +50,73 @@ tv_set_dark = function(_target, _speed = 0.02) {
     dark_speed  = _speed;
 };
 
-eram_text = "";
+eram_text   = "";     // manual text, shown when no "eram" textbox line is active
+eram_y      = 16;     // top of the text block, in screen pixels (screen is 192x144)
+eram_margin = 12;     // left/right margin, screen pixels
+eram_col    = c_white;
+eram_scale  = 0.25;   // fnt_8bit at size 27 -> 1 font pixel per screen pixel
+
+// Wrap the full line up front so words never jump lines while typing.
+// Every space/newline it splits on counts as 1 character, so typed counts stay in sync.
+tv_wrap = function(_str, _maxw) {
+    var _paras = string_split(_str, "\n");
+    var _lines = [];
+    for (var p = 0; p < array_length(_paras); p++) {
+        var _words = string_split(_paras[p], " ");
+        var _line = "";
+        for (var i = 0; i < array_length(_words); i++) {
+            var _try = (i == 0) ? _words[i] : _line + " " + _words[i];
+            if (i > 0 && string_width(_try) * eram_scale > _maxw) {
+                array_push(_lines, _line);
+                _line = _words[i];
+            } else {
+                _line = _try;
+            }
+        }
+        array_push(_lines, _line);
+    }
+    return _lines;
+};
 
 screen_draw = function(w, h) {
-    if (eram_text == "") return;
+    var _full  = eram_text;
+    var _shown = string_length(_full);
+
+    // Follow the textbox when it's on an "eram" page
+    if (instance_exists(obj_textbox)) {
+        with (obj_textbox) {
+            if (variable_instance_exists(id, "on_tv") && on_tv[page]) {
+                _full  = text[page];
+                _shown = floor(text_cutoff[page] != noone ? min(draw_char, text_cutoff[page]) : draw_char);
+            }
+        }
+    }
+    if (_full == "" || _shown <= 0) return;
+
+    _full = string_replace_all(_full, "|", "\n");   // your | line break works here too
+
     draw_set_font(fnt_8bit);
-    draw_set_halign(fa_center);
-    draw_set_valign(fa_middle);
-    draw_set_colour(c_white);
-    draw_text_transformed(w / 2, h / 2, eram_text, 0.25, 0.25, 0);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
+    draw_set_colour(eram_col);
+
+    var _lines = tv_wrap(_full, w - eram_margin * 2);
+    var _lh    = string_height("A") * eram_scale;
+    var _left  = _shown;
+
+    for (var i = 0; i < array_length(_lines) && _left > 0; i++) {
+        var _line = _lines[i];
+        var _lx   = floor(w / 2 - string_width(_line) * eram_scale / 2);   // centred on the FULL line
+        var _part = string_replace_all(string_copy(_line, 1, _left), "^", "");
+        draw_text_transformed(_lx, eram_y + i * _lh, _part, eram_scale, eram_scale, 0);
+        _left -= string_length(_line) + 1;
+    }
+
+    draw_set_colour(c_white);
 };
+
+// CRT look (measured from Ch3)
+crt_split    = 1;                          // RGB fringe in room pixels: red shifts left, blue shifts right
+crt_mask     = true;                       // faint diagonal phosphor pattern
+crt_mask_col = make_color_rgb(0, 13, 0);
+mask_surf    = -1;

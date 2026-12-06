@@ -4,6 +4,7 @@ function scr_set_defaults_for_text()
 	line_break_num[global.page_number] = 0;
 	line_break_offset[global.page_number] = 0;
 	freeze_anim_on_finish[global.page_number] = false;
+	on_tv[global.page_number] = false;
 	
 		//variables for every letter/character
 	for (var c = 0; c < 500; c++)
@@ -1346,6 +1347,18 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 				scr_text_color_default(make_colour_rgb(91, 127, 64));
 				global.speaker_sprite[global.page_number] = spr_rudy_dialogue;
 				snd[global.page_number] = snd_rudy;
+			break;
+			
+			case "eram":
+				// drawn on the TV screen instead of in the textbox
+				on_tv[global.page_number] = true;
+				snd[global.page_number] = snd_empty;   // swap for Eram's voice blip when you have one
+			break;
+			
+			case "ramb":
+				// drawn on the TV screen instead of in the textbox
+				scr_text_color_default(make_colour_rgb(126, 139, 190));
+				snd[global.page_number] = snd_empty;   // swap for Eram's voice blip when you have one
 			break;
 			
 			case "empty":

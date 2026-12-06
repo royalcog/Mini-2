@@ -13,7 +13,37 @@ surface_set_target(screen_surf);
 draw_clear(c_black);
 if (is_callable(screen_draw)) screen_draw(screen_w, screen_h);
 surface_reset_target();
-draw_surface_stretched(screen_surf, sx, sy, screen_w * 2, screen_h * 2);
+var _w = screen_w * 2;
+var _h = screen_h * 2;
+
+// RGB split: draw each colour channel separately, red left, blue right
+gpu_set_colorwriteenable(true, false, false, false);
+draw_surface_stretched(screen_surf, sx - crt_split, sy, _w, _h);
+gpu_set_colorwriteenable(false, true, false, false);
+draw_surface_stretched(screen_surf, sx, sy, _w, _h);
+gpu_set_colorwriteenable(false, false, true, false);
+draw_surface_stretched(screen_surf, sx + crt_split, sy, _w, _h);
+gpu_set_colorwriteenable(true, true, true, true);
+
+// Phosphor mask: every 3rd pixel on a diagonal gets a hint of green
+if (crt_mask) {
+    if (!surface_exists(mask_surf)) {
+        mask_surf = surface_create(_w, _h);
+        surface_set_target(mask_surf);
+        draw_clear_alpha(c_black, 0);
+        draw_set_colour(crt_mask_col);
+        for (var yy = 0; yy < _h; yy++) {
+            for (var xx = (3 - (yy mod 3)) mod 3; xx < _w; xx += 3) {
+                draw_point(xx, yy);
+            }
+        }
+        draw_set_colour(c_white);
+        surface_reset_target();
+    }
+    gpu_set_blendmode(bm_add);
+    draw_surface(mask_surf, sx, sy);
+    gpu_set_blendmode(bm_normal);
+}
 
 // 2. Frame
 draw_self();
