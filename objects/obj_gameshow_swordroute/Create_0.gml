@@ -297,3 +297,17 @@ tv_draw_power = function(_sx, _sy, _w, _h) {
     }
     draw_set_alpha(1);
 };
+
+// Ramb's silhouette in the middle of the black screen
+sil_alpha  = 0;
+sil_target = 0;
+sil_speed  = 0.05;                         // fade speed (per frame)
+sil_col    = make_color_rgb(90, 95, 120);  // the silhouette's colour against the black
+sil_face   = "front";                      // which way he faces in it
+sil_glow_col = make_color_rgb(110, 130, 210);   // colour of his glow
+sil_glow     = 1;                               // glow strength (0 = off)
+
+tv_silhouette = function(_on, _speed = 0.05) {
+    sil_target = _on ? 1 : 0;
+    sil_speed  = _speed;
+};

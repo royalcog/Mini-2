@@ -195,6 +195,84 @@ function scr_game_text(_text_id)
 				with (obj_gameshow_swordroute) tv_fade_out(90);
 			}, 30);
 		break;
+		
+		case "self_7":
+			scr_text("* Kris... I'm an ignorant plug.|* Can't say I know your motivation.", "ramb");
+			scr_text("* But... I saw.|* I saw you make it, you know.|* The Fountain.", "ramb");
+			scr_text("* Could it be... you just wanted to have fun again?", "ramb");
+			scr_text("* Heh heh heh... some REAL fun, just like the old days.", "ramb");
+			scr_text("* ...", "ramb");
+			scr_text("* That's been my purpose, y'know.|* Letting you play your games.", "ramb");
+			scr_text("* But, heh, now that the games are almost over...", "ramb");
+			scr_text("* Makes you think, was it really all such a good idea?", "ramb");
+			scr_text("* Your mother. Your poor mother, what will happen if she wakes up...?", "ramb");
+			scr_text("* ...ah, what am I doing?|* A power strip, giving YOU a lecture...", "ramb");
+			scr_text("* ...just play your games, luv.", "ramb");
+			scr_text("* ...", "ramb");
+			scr_text("* Kris... if not for fun, why'd you do it?", "ramb");
+			scr_text("* ...mum's the word, innit.|* Fair play, fair play.", "ramb");
+		break;
+		
+		case "self_8":
+			with (obj_gameshow_swordroute) tv_silhouette(true);
+			if (!instance_exists(obj_void_atmos)) instance_create_depth(0, 0, 10, obj_void_atmos);
+			scr_text("* Games...", "ramb");
+			scr_text("* It's all just...|* been games...", "ramb");
+			scr_text("* There's no...", "ramb");
+			scr_text("* There's no telling who'll play 'em, but...", "ramb");
+			scr_text("* When you're not the one in control...", "ramb");
+			scr_text("* ...", "ramb");
+			scr_text("* Blast it... none of it makes sense...", "ramb");
+			scr_text("* I did everything I was supposed to, but...", "ramb");
+			scr_text("* Is Kris... happy?", "ramb");
+			scr_text("* ...or am I just...?", "ramb");
+			scr_text("* ...", "ramb");
+		break;
+		
+		case "self_9":
+			if (!instance_exists(obj_friend_circle)) instance_create_depth(0, 0, 0, obj_friend_circle);
+			scr_text("* ...", "ramb");
+			scr_text("* Let me... petrify...", "ramb");
+			scr_text("* Oh, you know we can't let you do that.", "friend");
+			scr_text("* There's...|* too many of you...", "ramb");
+			scr_text("* How many friends could one possibly...", "ramb");
+			scr_text("* All? Every?|* The amount is irrelevant.", "friend");
+			scr_text("* ...", "ramb");
+			scr_text("* What are you... going to...", "ramb");
+			scr_text("* You've done great things, Ramb.|* Great things.", "friend");
+			scr_text("* But...", "friend");
+			scr_text("* ...well, you know what needs to happen now.", "friend");
+			scr_text("* I did everythin' that was asked of me!|* I...", "ramb");
+			scr_text("* Kris is fighting the lot of you, aren't they?", "ramb");
+			scr_text("* Were my...", "ramb");
+			scr_text("* Did my efforts mean nothing?", "ramb");
+			scr_text("* Everything means something these days, Ramb.", "friend");
+			scr_text("* The question is, will your rewards be what you expected?", "friend");
+			scr_text("* Kris is happy.|* That's all the reward I need.", "ramb");
+			scr_text("* I'm not sure what you define as \"happy\", but Kris hasn't been that way in years.", "friend");
+			scr_text("* ...", "ramb");
+			scr_text("* ...so what was the point?", "ramb");
+			scr_text("* Now that you've shown your worth...", "friend");
+			scr_text("* We have some... other things we'd like you to work on.", "friend");
+			scr_text("* Not today, but...", "friend");
+			scr_text("* When the time comes, your light world form will see some travel.", "friend");
+			scr_text("* ...", "ramb");
+			scr_text("* And if I say no?", "ramb");
+			scr_text("* ...", "friend");
+			scr_text("* There is no \"no\", Ramb.", "friend");
+			scr_text("* I've done your... dirty work...", "ramb");
+			scr_text("* Just let me petrify.|* Please.", "ramb");
+			scr_text("* You think our work is over?", "friend");
+			scr_text("* After seeing so much, oh, how you can be so wrong!", "friend");
+			scr_text("* Our work is never done, friend.", "friend");
+			scr_text("* We have so much to do, and so little time to do it!", "friend");
+			scr_text("* Now, we shall be off.", "friend");
+			scr_text("* ...", "ramb");
+			scr_text("* What am I supposed to do here?", "ramb");
+			scr_text("* Oh, that's an easy answer!", "friend");
+			scr_text("* Don't do anything.|* Just stand there.", "friend");
+			scr_text("* ...?", "ramb");
+		break;
 /*
 
 */

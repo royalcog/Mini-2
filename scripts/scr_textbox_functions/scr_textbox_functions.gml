@@ -1268,6 +1268,7 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 {
 	scr_set_defaults_for_text();
 	text[global.page_number] = _text;
+	speaker_name[global.page_number] = _character;
 	snd_delay[global.page_number] = 2;
 	speaker_portrait_spr[global.page_number] = noone;
 	speaker_portrait_frame[global.page_number] = 0;
