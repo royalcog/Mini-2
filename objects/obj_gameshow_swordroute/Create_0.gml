@@ -95,11 +95,15 @@ blackout_target = 1;
 blackout_frames = 150;   // how long a fade takes (60 = 1 second)
 
 tv_fade_in = function(_frames = 150) {
+    tv_power = 1;              // screen is simply on again, no power-on animation
+    power_target = 1;
     blackout_frames = _frames;
     blackout_target = 0;
 };
 
 tv_fade_out = function(_frames = 90) {
+    tv_power_off();                    // CRT shut-off first...
+    blackout_delay  = power_off_frames; // ...then the room fades to black
     blackout_frames = _frames;
     blackout_target = 1;
 };
@@ -238,30 +242,21 @@ screen_draw = function(w, h) {
     draw_set_colour(c_white);
 };
 
-// CRT power (screen turns off after Eram's last line, on when he speaks)
-tv_power         = 0;      // 0 = off, 1 = on
-power_target     = 0;
-power_on_frames  = 20;     // how fast it powers on
+// CRT power: always on; shuts off at the end of a scene (in tv_fade_out)
+tv_power         = 1;      // 0 = off, 1 = on
+power_target     = 1;
 power_off_frames = 26;     // how fast it shuts off
 off_light        = 0.3;    // how much room light remains with the screen off
-snd_tv_on        = noone;  // optional sounds, e.g. a CRT click / zap
-snd_tv_off     = snd_tv_turn_off;
-snd_tv_off_vol = 0.8;
+snd_tv_off       = snd_tv_turn_off;
+snd_tv_off_vol   = 0.8;
+blackout_delay   = 0;      // fade-out waits for the shut-off to finish
 
-tv_update_power = function() {
-    var _cur = false, _ahead = false;
-    if (instance_exists(obj_textbox)) {
-        with (obj_textbox) {
-            if (variable_instance_exists(id, "on_tv")) {
-                _cur = on_tv[page];
-                for (var p = page + 1; p < array_length(on_tv); p++) {
-                    if (on_tv[p]) { _ahead = true; break; }
-                }
-            }
-        }
+tv_power_off = function() {
+    if (power_target == 1) {
+        power_target = 0;
+        flare = 1;
+        if (snd_tv_off != noone) audio_play_sound(snd_tv_off, 5, false, snd_tv_off_vol);
     }
-    if (_cur || eram_text != "") power_target = 1;   // Eram is talking
-    else if (!_ahead)            power_target = 0;   // no more Eram lines: shut off
 };
 
 // The power-on/off animation: picture squashes to a line, line to a dot, dot fades

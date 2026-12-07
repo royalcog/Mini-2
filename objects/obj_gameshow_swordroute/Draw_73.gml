@@ -5,10 +5,10 @@ var _vw = camera_get_view_width(_cam);
 var _vh = camera_get_view_height(_cam);
 
 dark_alpha = lerp(dark_alpha, dark_target, dark_speed);
-blackout   = (blackout > blackout_target)
+if (blackout_delay > 0) blackout_delay--;
+else blackout = (blackout > blackout_target)
     ? max(blackout_target, blackout - 1 / blackout_frames)
     : min(blackout_target, blackout + 1 / blackout_frames);
-if (dark_alpha <= 0.001 && blackout <= 0.001) exit;
 
 // Flicker: slow pulse plus an occasional short dip
 var _f = 1;

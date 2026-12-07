@@ -1,13 +1,5 @@
-// CRT power
-var _was = power_target;
-tv_update_power();
-if (power_target != _was) {
-    if (power_target == 0) { flare = 1; if (snd_tv_off != noone) audio_play_sound(snd_tv_off, 5, false, snd_tv_off_vol); }
-    else if (snd_tv_on != noone) audio_play_sound(snd_tv_on, 5, false);
-}
-tv_power = (tv_power < power_target)
-    ? min(power_target, tv_power + 1 / power_on_frames)
-    : max(power_target, tv_power - 1 / power_off_frames);
+// CRT power (on is instant; off animates)
+tv_power = (tv_power < power_target) ? power_target : max(power_target, tv_power - 1 / power_off_frames);
 
 // Fade the screen colour toward newcolor
 if (colorchange > 0) {
