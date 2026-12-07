@@ -234,7 +234,7 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "ramb");
 			scr_text("* Let me... petrify...", "ramb");
 			scr_text("* Oh, you know we can't let you do that.", "friend");
-			scr_text("* There's...|* too many of you...", "ramb");
+			scr_text("* There's... too many of you...", "ramb");
 			scr_text("* How many friends could one possibly...", "ramb");
 			scr_text("* All? Every?|* The amount is irrelevant.", "friend");
 			scr_text("* ...", "ramb");

@@ -1,5 +1,5 @@
 if !ready { ready = true; exit; }
-accept_key = keyboard_check_pressed(ord("Z"));
+accept_key = keyboard_check_pressed(ord("Z")) || global.skip_mode;
 // Waiting before this page starts: no box, no typing
 if (page_wait[page] == -1)
 {

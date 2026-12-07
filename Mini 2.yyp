@@ -329,6 +329,7 @@
     {"id":{"name":"obj_camera_controller","path":"objects/obj_camera_controller/obj_camera_controller.yy",},},
     {"id":{"name":"obj_capn","path":"objects/obj_capn/obj_capn.yy",},},
     {"id":{"name":"obj_carol","path":"objects/obj_carol/obj_carol.yy",},},
+    {"id":{"name":"obj_case_skip","path":"objects/obj_case_skip/obj_case_skip.yy",},},
     {"id":{"name":"obj_castle_town","path":"objects/obj_castle_town/obj_castle_town.yy",},},
     {"id":{"name":"obj_castle_tutorial_area","path":"objects/obj_castle_tutorial_area/obj_castle_tutorial_area.yy",},},
     {"id":{"name":"obj_cauldron_underglow","path":"objects/obj_cauldron_underglow/obj_cauldron_underglow.yy",},},

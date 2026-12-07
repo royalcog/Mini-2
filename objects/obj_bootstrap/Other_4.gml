@@ -1,6 +1,8 @@
 display_set_gui_size(camera_get_view_width(view_camera[0]), camera_get_view_height(view_camera[0]));
 
 if (!variable_global_exists("wasd_on")) scr_controls_set(true);
+if (!instance_exists(obj_case_skip)) instance_create_depth(0, 0, 0, obj_case_skip);
+if (!variable_global_exists("skip_mode")) global.skip_mode = false;
 
 
 // --- TESTING: which Knight round the fight starts on. 1 = normal, 13 = the last attack, 14 = straight to the ending

@@ -288,6 +288,7 @@
     {"name":"obj_box_red_flash","order":2,"path":"objects/obj_box_red_flash/obj_box_red_flash.yy",},
     {"name":"obj_cafetable","order":19,"path":"objects/obj_cafetable/obj_cafetable.yy",},
     {"name":"obj_carol","order":3,"path":"objects/obj_carol/obj_carol.yy",},
+    {"name":"obj_case_skip","order":19,"path":"objects/obj_case_skip/obj_case_skip.yy",},
     {"name":"obj_castle_town","order":15,"path":"objects/obj_castle_town/obj_castle_town.yy",},
     {"name":"obj_castle_tutorial_area","order":12,"path":"objects/obj_castle_tutorial_area/obj_castle_tutorial_area.yy",},
     {"name":"obj_cauldron","order":1,"path":"objects/obj_cauldron/obj_cauldron.yy",},

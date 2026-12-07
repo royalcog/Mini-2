@@ -28,3 +28,5 @@ controls_label();
 
 op_length = array_length(option);
 menu_level = 0;
+
+if (!instance_exists(obj_case_skip)) instance_create_depth(0, 0, 0, obj_case_skip);

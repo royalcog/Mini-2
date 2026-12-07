@@ -9,18 +9,19 @@ face_spr   = spr_friend_lookforward;
 face_index = 1;
 scale      = 2;
 face_dark  = 0.3;                    // 0 = full colour, 1 = black
-face_max   = 0.45;                   // how opaque a fully faded-in face gets
+face_max   = 0.45;                   // how opaque a face gets at its most visible
 
-// faces appear in a random order, at random intervals
-order   = array_create(count, 0);
-for (var i = 0; i < count; i++) order[i] = i;
-array_shuffle_ext(order);
-shown   = 0;
-spawn_t = irandom_range(10, 40);
+// each face fades in and out on its own random cycle (frames)
+on_min   = 60;   on_max  = 180;      // how long a face stays visible
+off_min  = 120;  off_max = 300;      // how long a face stays gone after fading out
+fade_in  = 0.012;                    // slow fade in (~3 seconds)
+fade_out = 0.025;                    // fade out speed
+max_on   = 5;                        // never more than this many faces showing at once                    // fade speed
+
 face_a  = array_create(count, 0);
-face_ph = array_create(count, 0);
-for (var i = 0; i < count; i++) face_ph[i] = random(2 * pi);
-on      = array_create(count, false);
+face_on = array_create(count, false);
+face_t  = array_create(count, 0);
+for (var i = 0; i < count; i++) face_t[i] = irandom_range(5, off_max);   // staggered first appearances
 
 bob_t   = 0;
 leaving = false;
