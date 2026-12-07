@@ -21,6 +21,7 @@ if (flicker) {
 }
 
 _f *= 1 + flare * flare_amount * (1 - blackout);
+_f *= lerp(off_light, 1, power);
 
 var _cx = x - _vx;
 var _cy = (y - 64) - _vy;

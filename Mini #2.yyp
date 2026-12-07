@@ -811,6 +811,7 @@
     {"id":{"name":"snd_titanfountain","path":"sounds/snd_titanfountain/snd_titanfountain.yy",},},
     {"id":{"name":"snd_titanspawn","path":"sounds/snd_titanspawn/snd_titanspawn.yy",},},
     {"id":{"name":"snd_toriel","path":"sounds/snd_toriel/snd_toriel.yy",},},
+    {"id":{"name":"snd_tv_turn_off","path":"sounds/snd_tv_turn_off/snd_tv_turn_off.yy",},},
     {"id":{"name":"snd_ultraswing","path":"sounds/snd_ultraswing/snd_ultraswing.yy",},},
     {"id":{"name":"snd_wing","path":"sounds/snd_wing/snd_wing.yy",},},
     {"id":{"name":"snd_won","path":"sounds/snd_won/snd_won.yy",},},

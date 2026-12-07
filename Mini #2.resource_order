@@ -648,6 +648,7 @@
     {"name":"snd_titanfountain","order":50,"path":"sounds/snd_titanfountain/snd_titanfountain.yy",},
     {"name":"snd_titanspawn","order":55,"path":"sounds/snd_titanspawn/snd_titanspawn.yy",},
     {"name":"snd_toriel","order":13,"path":"sounds/snd_toriel/snd_toriel.yy",},
+    {"name":"snd_tv_turn_off","order":85,"path":"sounds/snd_tv_turn_off/snd_tv_turn_off.yy",},
     {"name":"snd_ultraswing","order":37,"path":"sounds/snd_ultraswing/snd_ultraswing.yy",},
     {"name":"snd_wing","order":32,"path":"sounds/snd_wing/snd_wing.yy",},
     {"name":"snd_won","order":29,"path":"sounds/snd_won/snd_won.yy",},

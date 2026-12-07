@@ -79,6 +79,9 @@ glitch_burst     = 0;
 glitch_cooldown  = 0;
 glitch_linger    = 0;  // frames the tearing keeps going after a glitch word finishes
 tv_glitch_ranges = [];
+jitter_t      = 0;
+jitter_rate   = 5;      // frames between twitches
+jitter_chance = 0.2;    // share of letters nudged on each twitch
 
 // CRT look (measured from Ch3)
 crt_split    = 1;                          // RGB fringe in room pixels: red shifts left, blue shifts right
@@ -178,6 +181,7 @@ screen_draw = function(w, h) {
     else glitch = 0;
 
     tv_text_showing = (_full != "" && _shown > 0);
+    jitter_t++;
 
     // Light flare on every new letter (not spaces or control characters)
     if (_shown > last_shown && _shown <= string_length(_full)) {
@@ -211,14 +215,16 @@ screen_draw = function(w, h) {
             var _cx = _lx + string_width(string_copy(_line, 1, k - 1)) * eram_scale;
             var _cy = eram_y + i * _lh;
 
-            // tagged letters shake during a burst
-            if (glitch_burst > 0) {
-                var _pos = _base + k - 1;
-                for (var g = 0; g < array_length(tv_glitch_ranges); g++) {
-                    var _r = tv_glitch_ranges[g];
-                    if (_pos >= _r.s && _pos <= _r.e) {
-                        _cx += irandom_range(-_r.amt, _r.amt);
-                        _cy += irandom_range(-1, 1);
+            // tagged letters: a subtle 1px sideways flicker, a few letters at a time
+            var _pos = _base + k - 1;
+            for (var g = 0; g < array_length(tv_glitch_ranges); g++) {
+                var _r = tv_glitch_ranges[g];
+                if (_pos >= _r.s && _pos <= _r.e) {
+                    var _step = jitter_t div jitter_rate;
+                    var _h1 = abs(sin(_pos * 12.9898 + _step * 78.233) * 43758.5453);
+                    var _h2 = abs(sin(_pos * 39.3468 + _step * 11.135) * 24634.6345);
+                    if ((_h1 - floor(_h1)) < jitter_chance) {
+                        _cx += ((_h2 - floor(_h2)) < 0.5) ? -1 : 1;
                     }
                 }
             }
@@ -230,4 +236,60 @@ screen_draw = function(w, h) {
     }
 
     draw_set_colour(c_white);
+};
+
+// CRT power (screen turns off after Eram's last line, on when he speaks)
+power            = 0;      // 0 = off, 1 = on
+power_target     = 0;
+power_on_frames  = 20;     // how fast it powers on
+power_off_frames = 26;     // how fast it shuts off
+off_light        = 0.3;    // how much room light remains with the screen off
+snd_tv_on        = noone;  // optional sounds, e.g. a CRT click / zap
+snd_tv_off       = noone;
+
+tv_update_power = function() {
+    var _cur = false, _ahead = false;
+    if (instance_exists(obj_textbox)) {
+        with (obj_textbox) {
+            if (variable_instance_exists(id, "on_tv")) {
+                _cur = on_tv[page];
+                for (var p = page + 1; p < array_length(on_tv); p++) {
+                    if (on_tv[p]) { _ahead = true; break; }
+                }
+            }
+        }
+    }
+    if (_cur || eram_text != "") power_target = 1;   // Eram is talking
+    else if (!_ahead)            power_target = 0;   // no more Eram lines: shut off
+};
+
+// The power-on/off animation: picture squashes to a line, line to a dot, dot fades
+tv_draw_power = function(_sx, _sy, _w, _h) {
+    var _cx = _sx + _w / 2;
+    var _cy = _sy + _h / 2;
+    draw_set_colour(c_white);
+
+    if (power > 0.5) {
+        // picture squashing vertically and washing out to white
+        var _k  = (power - 0.5) / 0.5;
+        var _hh = max(2, round(_h * _k * _k));
+        draw_surface_stretched(screen_surf, _sx, _cy - _hh / 2, _w, _hh);
+        gpu_set_blendmode(bm_add);
+        draw_set_alpha(1 - _k);
+        draw_rectangle(_sx, _cy - _hh / 2, _sx + _w - 1, _cy + _hh / 2 - 1, false);
+        gpu_set_blendmode(bm_normal);
+    }
+    else if (power > 0.15) {
+        // bright line shrinking toward the centre
+        var _k  = (power - 0.15) / 0.35;
+        var _ww = max(2, round(_w * _k * _k));
+        draw_set_alpha(1);
+        draw_rectangle(_cx - _ww / 2, _cy - 1, _cx + _ww / 2 - 1, _cy, false);
+    }
+    else {
+        // the last dot fading
+        draw_set_alpha(power / 0.15);
+        draw_rectangle(_cx - 2, _cy - 2, _cx + 1, _cy + 1, false);
+    }
+    draw_set_alpha(1);
 };
