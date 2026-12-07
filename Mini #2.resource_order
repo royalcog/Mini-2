@@ -910,6 +910,7 @@
     {"name":"spr_ghost_yelling_up_right_idle","order":20,"path":"sprites/spr_ghost_yelling_up_right_idle/spr_ghost_yelling_up_right_idle.yy",},
     {"name":"spr_ghost_yelling_up_right","order":19,"path":"sprites/spr_ghost_yelling_up_right/spr_ghost_yelling_up_right.yy",},
     {"name":"spr_giant_hammer","order":4,"path":"sprites/spr_giant_hammer/spr_giant_hammer.yy",},
+    {"name":"spr_gp_back","order":11,"path":"sprites/spr_gp_back/spr_gp_back.yy",},
     {"name":"spr_gp_closed_eyes","order":8,"path":"sprites/spr_gp_closed_eyes/spr_gp_closed_eyes.yy",},
     {"name":"spr_gp_exasperated_down","order":1,"path":"sprites/spr_gp_exasperated_down/spr_gp_exasperated_down.yy",},
     {"name":"spr_gp_exasperated_pointing_forward","order":3,"path":"sprites/spr_gp_exasperated_pointing_forward/spr_gp_exasperated_pointing_forward.yy",},

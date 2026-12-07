@@ -1108,6 +1108,7 @@
     {"id":{"name":"spr_ghost_yelling_up_right_idle","path":"sprites/spr_ghost_yelling_up_right_idle/spr_ghost_yelling_up_right_idle.yy",},},
     {"id":{"name":"spr_ghost_yelling_up_right","path":"sprites/spr_ghost_yelling_up_right/spr_ghost_yelling_up_right.yy",},},
     {"id":{"name":"spr_giant_hammer","path":"sprites/spr_giant_hammer/spr_giant_hammer.yy",},},
+    {"id":{"name":"spr_gp_back","path":"sprites/spr_gp_back/spr_gp_back.yy",},},
     {"id":{"name":"spr_gp_closed_eyes","path":"sprites/spr_gp_closed_eyes/spr_gp_closed_eyes.yy",},},
     {"id":{"name":"spr_gp_exasperated_down","path":"sprites/spr_gp_exasperated_down/spr_gp_exasperated_down.yy",},},
     {"id":{"name":"spr_gp_exasperated_pointing_forward","path":"sprites/spr_gp_exasperated_pointing_forward/spr_gp_exasperated_pointing_forward.yy",},},

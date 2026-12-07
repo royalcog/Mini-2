@@ -8,6 +8,7 @@ function scr_set_defaults_for_text()
 	offscreen_side[global.page_number] = 0;
 	offscreen_y[global.page_number]    = 0.4;
 	page_wait[global.page_number] = 0;
+	glitch_words[global.page_number] = [];
 	
 		//variables for every letter/character
 	for (var c = 0; c < 500; c++)
@@ -1227,8 +1228,18 @@ function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30)
     }, _lead + _out + _hold + _in);
 }
 
-/// Hides the textbox for _frames before this line starts typing (for action between lines)
-function scr_text_wait(_frames)
+/// Glitches one word of the previous line on the TV (first match). Call again for more words.
+/// _amount: 1 = flicker, 2 = harsh, 3 = violent
+function scr_text_glitch(_word, _amount = 1)
+{
+    var _p = global.page_number - 1;
+    var _s = string_pos(_word, text[_p]);
+    if (_s > 0) array_push(glitch_words[_p], { s: _s, e: _s + string_length(_word) - 1, amt: _amount });
+}
+
+/// Hides the textbox before this line starts typing, for action between lines.
+/// scr_text_wait(30) waits 30 frames.  scr_text_wait() waits until Z is pressed.
+function scr_text_wait(_frames = -1)
 {
     page_wait[global.page_number - 1] = _frames;
 }

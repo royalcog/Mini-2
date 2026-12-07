@@ -10,7 +10,6 @@ y = floor(camera_get_view_y(cam) + camera_get_view_height(cam) / 2);
 screen_w = 192;
 screen_h = 144;
 screen_surf = -1;
-screen_draw = undefined;   // function(w, h) { ... } draws the screen's content
 
 // Glow, same behaviour as Ch3
 screencolor = make_color_rgb(150, 175, 255);   // cool CRT blue-white
@@ -21,7 +20,7 @@ colorchangetime = 5;
 char_light = 0.35;   // how lit characters are: 0 = as dark as the room, 1 = full brightness
 
 draw_rim = false;          // only needed if something slides out past the right edge of the screen
-reflect = [];              // instances that get the Ch3 floor reflection (e.g. [obj_ramb])
+reflect = [];              // instances that get the Ch3 floor reflection (set in room creation code)
 
 tv_set_color = function(_col, _time = 5) {
     newcolor = _col;
@@ -50,11 +49,57 @@ tv_set_dark = function(_target, _speed = 0.02) {
     dark_speed  = _speed;
 };
 
+// Eram's text on the screen
 eram_text   = "";     // manual text, shown when no "eram" textbox line is active
 eram_y      = 16;     // top of the text block, in screen pixels (screen is 192x144)
 eram_margin = 12;     // left/right margin, screen pixels
 eram_col    = c_white;
 eram_scale  = 0.25;   // fnt_8bit at size 27 -> 1 font pixel per screen pixel
+
+// Screen life
+tv_text_showing = false;
+
+static_idle  = 0.10;   // snow strength with nothing on screen
+static_talk  = 0.04;   // snow strength while text is showing
+static_alpha = static_idle;
+noise_surf   = -1;
+
+scan_y      = 0;       // rolling scanline (screen pixels)
+scan_speed  = 0.35;
+scan_height = 28;
+scan_alpha  = 0.07;
+
+flare        = 0;      // light pulse from Eram's letters
+flare_amount = 0.35;   // how strong each pulse is
+flare_decay  = 0.82;   // how fast it dies down
+last_shown   = 0;
+
+glitch           = 0;  // strength of the glitch right now (set by tagged words)
+glitch_burst     = 0;
+glitch_cooldown  = 0;
+glitch_linger    = 0;  // frames the tearing keeps going after a glitch word finishes
+tv_glitch_ranges = [];
+
+// CRT look (measured from Ch3)
+crt_split    = 1;                          // RGB fringe in room pixels: red shifts left, blue shifts right
+crt_mask     = true;                       // faint diagonal phosphor pattern
+crt_mask_col = make_color_rgb(0, 13, 0);
+mask_surf    = -1;
+
+// Full blackout (only the TV text shows)
+blackout        = 1;
+blackout_target = 1;
+blackout_frames = 150;   // how long a fade takes (60 = 1 second)
+
+tv_fade_in = function(_frames = 150) {
+    blackout_frames = _frames;
+    blackout_target = 0;
+};
+
+tv_fade_out = function(_frames = 90) {
+    blackout_frames = _frames;
+    blackout_target = 1;
+};
 
 // Wrap the full line up front so words never jump lines while typing.
 // Every space/newline it splits on counts as 1 character, so typed counts stay in sync.
@@ -78,9 +123,38 @@ tv_wrap = function(_str, _maxw) {
     return _lines;
 };
 
+// One static texture, made once and shifted around every frame
+tv_make_noise = function() {
+    noise_surf = surface_create(screen_w, screen_h);
+    var _buf = buffer_create(screen_w * screen_h * 4, buffer_fixed, 1);
+    for (var i = 0; i < screen_w * screen_h; i++) {
+        var _v = irandom(255);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, 255);
+    }
+    buffer_set_surface(_buf, noise_surf, 0);
+    buffer_delete(_buf);
+};
+
+// Draws rows _top.._top+_rows of the screen at room x _x, with the RGB split
+tv_draw_channels = function(_top, _rows, _x, _split) {
+    var _yy = (y - 208) + _top * 2;
+    gpu_set_colorwriteenable(true, false, false, false);
+    draw_surface_part_ext(screen_surf, 0, _top, screen_w, _rows, _x - _split, _yy, 2, 2, c_white, 1);
+    gpu_set_colorwriteenable(false, true, false, false);
+    draw_surface_part_ext(screen_surf, 0, _top, screen_w, _rows, _x,          _yy, 2, 2, c_white, 1);
+    gpu_set_colorwriteenable(false, false, true, false);
+    draw_surface_part_ext(screen_surf, 0, _top, screen_w, _rows, _x + _split, _yy, 2, 2, c_white, 1);
+    gpu_set_colorwriteenable(true, true, true, true);
+};
+
+// What's on the screen: Eram's text, typed in step with the textbox
 screen_draw = function(w, h) {
     var _full  = eram_text;
     var _shown = string_length(_full);
+    var _gw    = [];
 
     // Follow the textbox when it's on an "eram" page
     if (instance_exists(obj_textbox)) {
@@ -88,10 +162,31 @@ screen_draw = function(w, h) {
             if (variable_instance_exists(id, "on_tv") && on_tv[page]) {
                 _full  = text[page];
                 _shown = ceil(text_cutoff[page] != noone ? min(draw_char, text_cutoff[page]) : draw_char);
+                if (variable_instance_exists(id, "glitch_words")) _gw = glitch_words[page];
             }
         }
     }
-    if (_full == "" || _shown <= 0) return;
+    tv_glitch_ranges = _gw;
+
+    // Glitch while a tagged word is typing, then linger a moment
+    var _active = 0;
+    for (var g = 0; g < array_length(_gw); g++) {
+        if (_shown >= _gw[g].s && _shown <= _gw[g].e + 1) _active = max(_active, _gw[g].amt);
+    }
+    if (_active > 0) { glitch = _active; glitch_linger = 20; }
+    else if (glitch_linger > 0) glitch_linger--;
+    else glitch = 0;
+
+    tv_text_showing = (_full != "" && _shown > 0);
+
+    // Light flare on every new letter (not spaces or control characters)
+    if (_shown > last_shown && _shown <= string_length(_full)) {
+        var _c = string_char_at(_full, _shown);
+        if (_c != " " && _c != "|" && _c != "^") flare = 1;
+    }
+    last_shown = _shown;
+
+    if (!tv_text_showing) return;
 
     _full = string_replace_all(_full, "|", "\n");   // your | line break works here too
 
@@ -103,35 +198,36 @@ screen_draw = function(w, h) {
     var _lines = tv_wrap(_full, w - eram_margin * 2);
     var _lh    = string_height("A") * eram_scale;
     var _left  = _shown;
+    var _base  = 1;   // position of this line's first letter in the full text
 
     for (var i = 0; i < array_length(_lines) && _left > 0; i++) {
         var _line = _lines[i];
         var _lx   = floor(w / 2 - string_width(_line) * eram_scale / 2);   // centred on the FULL line
-        var _part = string_replace_all(string_copy(_line, 1, _left), "^", "");
-        draw_text_transformed(_lx, eram_y + i * _lh, _part, eram_scale, eram_scale, 0);
+        var _n    = min(_left, string_length(_line));
+
+        for (var k = 1; k <= _n; k++) {
+            var _ch = string_char_at(_line, k);
+            if (_ch == "^") continue;
+            var _cx = _lx + string_width(string_copy(_line, 1, k - 1)) * eram_scale;
+            var _cy = eram_y + i * _lh;
+
+            // tagged letters shake during a burst
+            if (glitch_burst > 0) {
+                var _pos = _base + k - 1;
+                for (var g = 0; g < array_length(tv_glitch_ranges); g++) {
+                    var _r = tv_glitch_ranges[g];
+                    if (_pos >= _r.s && _pos <= _r.e) {
+                        _cx += irandom_range(-_r.amt, _r.amt);
+                        _cy += irandom_range(-1, 1);
+                    }
+                }
+            }
+            draw_text_transformed(_cx, _cy, _ch, eram_scale, eram_scale, 0);
+        }
+
         _left -= string_length(_line) + 1;
+        _base += string_length(_line) + 1;
     }
 
     draw_set_colour(c_white);
-};
-
-// CRT look (measured from Ch3)
-crt_split    = 1;                          // RGB fringe in room pixels: red shifts left, blue shifts right
-crt_mask     = true;                       // faint diagonal phosphor pattern
-crt_mask_col = make_color_rgb(0, 13, 0);
-mask_surf    = -1;
-
-// Full blackout (only the TV text shows); fades in when blackout_target goes to 0
-blackout        = 1;
-blackout_target = 1;
-blackout_frames = 150;   // how long the fade-in takes (60 = 1 second)
-
-tv_fade_in = function(_frames = 150) {
-    blackout_frames = _frames;
-    blackout_target = 0;
-};
-
-tv_fade_out = function(_frames = 90) {
-    blackout_frames = _frames;
-    blackout_target = 1;
 };

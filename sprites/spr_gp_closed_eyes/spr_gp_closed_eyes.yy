@@ -23,7 +23,7 @@
   ],
   "name":"spr_gp_closed_eyes",
   "nineSlice":null,
-  "origin":9,
+  "origin":7,
   "parent":{
     "name":"No Costume",
     "path":"folders/Sprites/Characters/Mikes/Battat/No Costume.yy",
@@ -76,7 +76,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":15,
-    "yorigin":38,
+    "yorigin":39,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

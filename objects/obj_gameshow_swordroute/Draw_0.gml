@@ -7,23 +7,65 @@ if (colorchange > 0) {
 var sx = x - 192;
 var sy = y - 208;
 
-// 1. Screen content, stretched to fill the hole exactly
+// 1. Screen content
+var _w    = screen_w * 2;
+var _h    = screen_h * 2;
+var _live = 1 - blackout;          // static, scanline and glitches stay hidden in the blackout
+
+flare *= flare_decay;
+
+// Glitch bursts (glitch is set by screen_draw from the tagged words)
+if (glitch > 0 && _live > 0.5) {
+    if (glitch_burst > 0) glitch_burst--;
+    else if (--glitch_cooldown <= 0) {
+        glitch_burst    = irandom_range(3, 6);                 // frames of tearing
+        glitch_cooldown = irandom_range(20, 60) / glitch;      // stronger = more often
+    }
+} else {
+    glitch_burst = 0;
+    glitch_cooldown = 0;
+}
+
 if (!surface_exists(screen_surf)) screen_surf = surface_create(screen_w, screen_h);
+if (!surface_exists(noise_surf)) tv_make_noise();
+
+static_alpha = lerp(static_alpha, tv_text_showing ? static_talk : static_idle, 0.1);
+
 surface_set_target(screen_surf);
 draw_clear(c_black);
-if (is_callable(screen_draw)) screen_draw(screen_w, screen_h);
-surface_reset_target();
-var _w = screen_w * 2;
-var _h = screen_h * 2;
 
-// RGB split: draw each colour channel separately, red left, blue right
-gpu_set_colorwriteenable(true, false, false, false);
-draw_surface_stretched(screen_surf, sx - crt_split, sy, _w, _h);
-gpu_set_colorwriteenable(false, true, false, false);
-draw_surface_stretched(screen_surf, sx, sy, _w, _h);
-gpu_set_colorwriteenable(false, false, true, false);
-draw_surface_stretched(screen_surf, sx + crt_split, sy, _w, _h);
-gpu_set_colorwriteenable(true, true, true, true);
+// Snow: the static texture at a new random offset every frame (4 copies so it wraps)
+var _nx = irandom(screen_w - 1);
+var _ny = irandom(screen_h - 1);
+var _na = static_alpha * _live;
+draw_surface_ext(noise_surf, -_nx,            -_ny,            1, 1, 0, c_white, _na);
+draw_surface_ext(noise_surf, screen_w - _nx,  -_ny,            1, 1, 0, c_white, _na);
+draw_surface_ext(noise_surf, -_nx,            screen_h - _ny,  1, 1, 0, c_white, _na);
+draw_surface_ext(noise_surf, screen_w - _nx,  screen_h - _ny,  1, 1, 0, c_white, _na);
+
+// Rolling scanline band
+scan_y += scan_speed;
+if (scan_y > screen_h + scan_height) scan_y = -scan_height;
+var _sc = merge_colour(c_black, c_white, scan_alpha * _live);
+gpu_set_blendmode(bm_add);
+draw_rectangle_colour(0, scan_y - scan_height / 2, screen_w, scan_y, c_black, c_black, _sc, _sc, false);
+draw_rectangle_colour(0, scan_y, screen_w, scan_y + scan_height / 2, _sc, _sc, c_black, c_black, false);
+gpu_set_blendmode(bm_normal);
+
+// Text and whatever else is on screen
+screen_draw(screen_w, screen_h);
+surface_reset_target();
+
+// Onto the TV, with the RGB split. During a glitch burst: torn strips and a wider split
+var _split = crt_split + ((glitch_burst > 0) ? glitch * 2 : 0);
+if (glitch_burst > 0) {
+    for (var _row = 0; _row < screen_h; _row += 12) {
+        var _off = irandom_range(-glitch * 3, glitch * 3);
+        tv_draw_channels(_row, 12, sx + _off, _split);
+    }
+} else {
+    tv_draw_channels(0, screen_h, sx, _split);
+}
 
 // Phosphor mask: every 3rd pixel on a diagonal gets a hint of green
 if (crt_mask) {
@@ -41,16 +83,16 @@ if (crt_mask) {
         surface_reset_target();
     }
     gpu_set_blendmode(bm_add);
-    draw_surface_ext(mask_surf, sx, sy, 1, 1, 0, c_white, 1 - blackout);
+    draw_surface_ext(mask_surf, sx, sy, 1, 1, 0, c_white, _live);
     gpu_set_blendmode(bm_normal);
 }
 
 // 2. Frame
 draw_self();
 
-// 3. Floor glow, tinted by the screen colour
+// 3. Floor glow, tinted by the screen colour, pulsing with Eram's letters
 gpu_set_blendmode(bm_add);
-draw_sprite_ext(spr_gameshow_swordroute_tv_glow, 0, x, y + 160, 2, 2, 0, screencolor, screenalpha);
+draw_sprite_ext(spr_gameshow_swordroute_tv_glow, 0, x, y + 160, 2, 2, 0, screencolor, min(1, screenalpha * (1 + flare * flare_amount)));
 gpu_set_blendmode(bm_normal);
 
 // 4. Optional right-rim occluder

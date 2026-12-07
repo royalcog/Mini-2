@@ -47,7 +47,9 @@ function scr_game_text(_text_id)
 				scr_text_interrupt();
 			scr_text("I don't know?", "eram");
 			scr_text("Have you SEEN your predicament?", "eram");
+				scr_text_glitch("SEEN", 1);
 			scr_text("Do you understand what you've put yourself... put US into?", "eram");
+				scr_text_glitch("US", 2);
 			scr_text("* ...", "ramb");
 			scr_text("* It ain't my fault.", "ramb");
 			scr_text("Oh, plugboy...", "eram");
@@ -127,16 +129,16 @@ function scr_game_text(_text_id)
 				scr_text_offscreen(1);
 			scr_text("* You know this area is off-limits!", "gp");
 				scr_text_wait(30);
-				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 17, 20, "out");   // 340px, braking stop
+				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 23.7, 20, "out");   // stops at x 426, right behind Ramb
 
 			scr_text("* Oh, me?", "ramb");
-				scr_set_var_on_page(obj_ramb, "face", "front");
 			scr_text("* Sorry, luv, I'm just talking to...", "ramb");
 			scr_text("* ...myself, it seems.", "ramb");
-				scr_set_var_on_page(obj_ramb, "face", "back");   // looks at the TV
+				scr_text_wait();                                            // box hides, waits for Z
+				scr_obj_sprite_on_page(obj_gp, spr_gp_back, false);         // Pip turns to look at the TV
 
 			scr_text("* ...", "gp");
-				scr_set_var_on_page(obj_ramb, "face", "front");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes, false);  // turns back to Ramb
 			scr_text("* Well, uh...", "gp");
 			scr_text("* I'm still gonna have to tell Ten", "gp");
 				scr_text_interrupt();
@@ -163,7 +165,7 @@ function scr_game_text(_text_id)
 			scr_text("* Alright.", "gp");
 			scr_text("* Cheers, luv.", "ramb");
 			scr_text("* I'll pop out in a tick and fetch 'em for you.", "ramb");
-				scr_char_move_after_textbox(obj_gp, obj_gp.sprite_index, false, 1, 0, 20, 20, false, 0.05, "in");   // zooms off right once the box closes
+				scr_char_move_after_textbox(obj_gp, obj_gp.sprite_index, false, 1, 0, 25, 20, false, 0.05, "in");
 
 				// no Z-starting the next case until he's gone
 				global.cutscene_lock = true;

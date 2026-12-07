@@ -1,6 +1,11 @@
 if !ready { ready = true; exit; }
 accept_key = keyboard_check_pressed(ord("Z"));
-// Waiting before this page starts: no box, no typing, Z ignored
+// Waiting before this page starts: no box, no typing
+if (page_wait[page] == -1)
+{
+    if (accept_key) page_wait[page] = 0;   // Z brings the line in
+    exit;
+}
 if (page_wait[page] > 0)
 {
     page_wait[page]--;

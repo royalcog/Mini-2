@@ -20,6 +20,8 @@ if (flicker) {
     _f = (1 + sin(flicker_t * 0.05) * 0.05) * _dip;
 }
 
+_f *= 1 + flare * flare_amount * (1 - blackout);
+
 var _cx = x - _vx;
 var _cy = (y - 64) - _vy;
 
