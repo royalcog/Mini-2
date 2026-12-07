@@ -5,9 +5,9 @@ if (power_target != _was) {
     if (power_target == 0) { flare = 1; if (snd_tv_off != noone) audio_play_sound(snd_tv_off, 5, false, snd_tv_off_vol); }
     else if (snd_tv_on != noone) audio_play_sound(snd_tv_on, 5, false);
 }
-power = (power < power_target)
-    ? min(power_target, power + 1 / power_on_frames)
-    : max(power_target, power - 1 / power_off_frames);
+tv_power = (tv_power < power_target)
+    ? min(power_target, tv_power + 1 / power_on_frames)
+    : max(power_target, tv_power - 1 / power_off_frames);
 
 // Fade the screen colour toward newcolor
 if (colorchange > 0) {
@@ -48,7 +48,7 @@ draw_clear(c_black);
 // Snow: the static texture at a new random offset every frame (4 copies so it wraps)
 var _nx = irandom(screen_w - 1);
 var _ny = irandom(screen_h - 1);
-var _na = static_alpha * _live * power;
+var _na = static_alpha * _live * tv_power;
 draw_surface_ext(noise_surf, -_nx,            -_ny,            1, 1, 0, c_white, _na);
 draw_surface_ext(noise_surf, screen_w - _nx,  -_ny,            1, 1, 0, c_white, _na);
 draw_surface_ext(noise_surf, -_nx,            screen_h - _ny,  1, 1, 0, c_white, _na);
@@ -57,7 +57,7 @@ draw_surface_ext(noise_surf, screen_w - _nx,  screen_h - _ny,  1, 1, 0, c_white,
 // Rolling scanline band
 scan_y += scan_speed;
 if (scan_y > screen_h + scan_height) scan_y = -scan_height;
-var _sc = merge_colour(c_black, c_white, scan_alpha * _live * power);
+var _sc = merge_colour(c_black, c_white, scan_alpha * _live * tv_power);
 gpu_set_blendmode(bm_add);
 draw_rectangle_colour(0, scan_y - scan_height / 2, screen_w, scan_y, c_black, c_black, _sc, _sc, false);
 draw_rectangle_colour(0, scan_y, screen_w, scan_y + scan_height / 2, _sc, _sc, c_black, c_black, false);
@@ -72,7 +72,7 @@ draw_set_colour(c_black);
 draw_rectangle(sx, sy, sx + _w - 1, sy + _h - 1, false);
 draw_set_colour(c_white);
 
-if (power >= 1) {
+if (tv_power >= 1) {
     // Fully on: RGB split, plus torn strips during a glitch burst
     var _split = crt_split + ((glitch_burst > 0) ? glitch * 2 : 0);
     if (glitch_burst > 0) {
@@ -84,7 +84,7 @@ if (power >= 1) {
         tv_draw_channels(0, screen_h, sx, _split);
     }
 }
-else if (power > 0) {
+else if (tv_power > 0) {
     // Turning on or off
     tv_draw_power(sx, sy, _w, _h);
 }
@@ -114,7 +114,7 @@ draw_self();
 
 // 3. Floor glow, tinted by the screen colour, pulsing with Eram's letters
 gpu_set_blendmode(bm_add);
-draw_sprite_ext(spr_gameshow_swordroute_tv_glow, 0, x, y + 160, 2, 2, 0, screencolor, min(1, screenalpha * (1 + flare * flare_amount)) * lerp(off_light, 1, power));
+draw_sprite_ext(spr_gameshow_swordroute_tv_glow, 0, x, y + 160, 2, 2, 0, screencolor, min(1, screenalpha * (1 + flare * flare_amount)) * lerp(off_light, 1, tv_power));
 gpu_set_blendmode(bm_normal);
 
 // 4. Optional right-rim occluder

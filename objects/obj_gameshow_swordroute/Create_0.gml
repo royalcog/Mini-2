@@ -239,7 +239,7 @@ screen_draw = function(w, h) {
 };
 
 // CRT power (screen turns off after Eram's last line, on when he speaks)
-power            = 0;      // 0 = off, 1 = on
+tv_power         = 0;      // 0 = off, 1 = on
 power_target     = 0;
 power_on_frames  = 20;     // how fast it powers on
 power_off_frames = 26;     // how fast it shuts off
@@ -270,9 +270,9 @@ tv_draw_power = function(_sx, _sy, _w, _h) {
     var _cy = _sy + _h / 2;
     draw_set_colour(c_white);
 
-    if (power > 0.5) {
+    if (tv_power > 0.5) {
         // picture squashing vertically and washing out to white
-        var _k  = (power - 0.5) / 0.5;
+        var _k  = (tv_power - 0.5) / 0.5;
         var _hh = max(2, round(_h * _k * _k));
         draw_surface_stretched(screen_surf, _sx, _cy - _hh / 2, _w, _hh);
         gpu_set_blendmode(bm_add);
@@ -280,16 +280,16 @@ tv_draw_power = function(_sx, _sy, _w, _h) {
         draw_rectangle(_sx, _cy - _hh / 2, _sx + _w - 1, _cy + _hh / 2 - 1, false);
         gpu_set_blendmode(bm_normal);
     }
-    else if (power > 0.15) {
+    else if (tv_power > 0.15) {
         // bright line shrinking toward the centre
-        var _k  = (power - 0.15) / 0.35;
+        var _k  = (tv_power - 0.15) / 0.35;
         var _ww = max(2, round(_w * _k * _k));
         draw_set_alpha(1);
         draw_rectangle(_cx - _ww / 2, _cy - 1, _cx + _ww / 2 - 1, _cy, false);
     }
     else {
         // the last dot fading
-        draw_set_alpha(power / 0.15);
+        draw_set_alpha(tv_power / 0.15);
         draw_rectangle(_cx - 2, _cy - 2, _cx + 1, _cy + 1, false);
     }
     draw_set_alpha(1);
