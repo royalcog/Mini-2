@@ -36,6 +36,7 @@ function scr_game_text(_text_id)
 		case "self_2":
 			scr_text("Game?", "eram");
 			scr_text("It's all a game, Ramb.", "eram");
+				scr_text_tv_stay_on();
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_in(150);
 			}, 60);
@@ -121,15 +122,17 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "ramb");
 			scr_text("* Play fair, at least.", "ramb");
 			scr_text("Only as much as I wish.", "eram");
+				scr_text_tv_stay_on();
 			scr_text("* ...", "ramb");
 			scr_text("* Why can't you", "ramb");
 				scr_text_interrupt();
 
 			scr_text("* Hey! What are you doing back here?", "gp");
 				scr_text_offscreen(1);
+				scr_text_tv_off();
 			scr_text("* You know this area is off-limits!", "gp");
-				scr_text_wait(30);
-				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 23.7, 20, "out");   // stops at x 426, right behind Ramb
+				scr_text_wait(42);
+				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 14.8125, 32, "out");   // 474px over 32 frames, stops at x 426
 
 			scr_text("* Oh, me?", "ramb");
 			scr_text("* Sorry, luv, I'm just talking to...", "ramb");

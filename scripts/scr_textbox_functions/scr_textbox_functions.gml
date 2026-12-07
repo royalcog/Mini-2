@@ -9,6 +9,8 @@ function scr_set_defaults_for_text()
 	offscreen_y[global.page_number]    = 0.4;
 	page_wait[global.page_number] = 0;
 	glitch_words[global.page_number] = [];
+	tv_stay_on[global.page_number] = false;
+	tv_off_here[global.page_number] = false;
 	
 		//variables for every letter/character
 	for (var c = 0; c < 500; c++)
@@ -1221,11 +1223,11 @@ function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30)
     scr_custom_call_after_textbox_delayed(method({ f: _in }, function() {
         var _f = f;
         with (obj_gameshow_swordroute) tv_fade_in(_f);
-    }), _lead + _out + _hold);
+    }), _lead + 26 + _out + _hold);
 
     scr_custom_call_after_textbox_delayed(function() {
         global.cutscene_lock = false;
-    }, _lead + _out + _hold + _in);
+    }, _lead + 26 + _out + _hold + _in);
 }
 
 /// Glitches one word of the previous line on the TV (first match). Call again for more words.
@@ -1242,6 +1244,18 @@ function scr_text_glitch(_word, _amount = 1)
 function scr_text_wait(_frames = -1)
 {
     page_wait[global.page_number - 1] = _frames;
+}
+
+/// The TV stays on after this Eram line, even if it's his last one
+function scr_text_tv_stay_on()
+{
+    tv_stay_on[global.page_number - 1] = true;
+}
+
+/// The TV shuts off when this line starts (whoever is speaking)
+function scr_text_tv_off()
+{
+    tv_off_here[global.page_number - 1] = true;
 }
 
 /// @param text

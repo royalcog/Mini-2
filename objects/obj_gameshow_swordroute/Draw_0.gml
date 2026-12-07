@@ -1,4 +1,26 @@
-// CRT power (on is instant; off animates)
+// CRT power: on whenever Eram is talking; off right after his last line in the current dialogue
+// (unless that line used scr_text_tv_stay_on)
+var _cur = false, _ahead = false, _last = -1, _stay = false;
+if (instance_exists(obj_textbox)) {
+    with (obj_textbox) {
+        if (variable_instance_exists(id, "on_tv")) {
+            _cur = on_tv[page];
+            for (var p = page + 1; p < array_length(on_tv); p++) if (on_tv[p]) { _ahead = true; break; }
+            for (var p = 0;        p < page;               p++) if (on_tv[p]) _last = p;
+            if (_cur) _stay = tv_stay_on[page];
+            if (tv_off_here[page]) other.tv_power_off();
+            else if (_last >= 0) _stay = tv_stay_on[_last];
+        }
+    }
+    if (_cur)                               { tv_power = 1; power_target = 1; }  // Eram talking: on
+    else if (_last >= 0 && !_ahead && !_stay) tv_power_off();                    // past his last line
+}
+else if (tv_was_eram && !tv_was_stay) {
+    tv_power_off();                                                              // closed on his last line
+}
+tv_was_eram = _cur;
+tv_was_stay = _stay;
+
 tv_power = (tv_power < power_target) ? power_target : max(power_target, tv_power - 1 / power_off_frames);
 
 // Fade the screen colour toward newcolor

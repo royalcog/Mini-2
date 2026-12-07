@@ -9,6 +9,7 @@ if (blackout_delay > 0) blackout_delay--;
 else blackout = (blackout > blackout_target)
     ? max(blackout_target, blackout - 1 / blackout_frames)
     : min(blackout_target, blackout + 1 / blackout_frames);
+if (dark_alpha <= 0.001 && blackout <= 0.001) exit;
 
 // Flicker: slow pulse plus an occasional short dip
 var _f = 1;

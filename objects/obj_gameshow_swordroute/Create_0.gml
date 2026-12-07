@@ -55,6 +55,8 @@ eram_y      = 16;     // top of the text block, in screen pixels (screen is 192x
 eram_margin = 12;     // left/right margin, screen pixels
 eram_col    = c_white;
 eram_scale  = 0.25;   // fnt_8bit at size 27 -> 1 font pixel per screen pixel
+tv_was_eram = false;   // was the textbox on an Eram line last frame?
+tv_was_stay = false;   // did last frame's Eram line say to keep the screen on?
 
 // Screen life
 tv_text_showing = false;
@@ -79,9 +81,9 @@ glitch_burst     = 0;
 glitch_cooldown  = 0;
 glitch_linger    = 0;  // frames the tearing keeps going after a glitch word finishes
 tv_glitch_ranges = [];
-jitter_t      = 0;
-jitter_rate   = 5;      // frames between twitches
-jitter_chance = 0.2;    // share of letters nudged on each twitch
+// per-letter shake for glitched words (same as the textbox's shake_text)
+tv_shake_timer = [];
+tv_shake_dir   = [];
 
 // CRT look (measured from Ch3)
 crt_split    = 1;                          // RGB fringe in room pixels: red shifts left, blue shifts right
@@ -102,8 +104,8 @@ tv_fade_in = function(_frames = 150) {
 };
 
 tv_fade_out = function(_frames = 90) {
-    tv_power_off();                    // CRT shut-off first...
-    blackout_delay  = power_off_frames; // ...then the room fades to black
+    blackout_delay  = (power_target == 1) ? power_off_frames : 0;   // only wait if it's still on
+    tv_power_off();
     blackout_frames = _frames;
     blackout_target = 1;
 };
@@ -185,7 +187,6 @@ screen_draw = function(w, h) {
     else glitch = 0;
 
     tv_text_showing = (_full != "" && _shown > 0);
-    jitter_t++;
 
     // Light flare on every new letter (not spaces or control characters)
     if (_shown > last_shown && _shown <= string_length(_full)) {
@@ -219,16 +220,23 @@ screen_draw = function(w, h) {
             var _cx = _lx + string_width(string_copy(_line, 1, k - 1)) * eram_scale;
             var _cy = eram_y + i * _lh;
 
-            // tagged letters: a subtle 1px sideways flicker, a few letters at a time
+            // tagged letters shake like the textbox's shake_text
             var _pos = _base + k - 1;
             for (var g = 0; g < array_length(tv_glitch_ranges); g++) {
                 var _r = tv_glitch_ranges[g];
                 if (_pos >= _r.s && _pos <= _r.e) {
-                    var _step = jitter_t div jitter_rate;
-                    var _h1 = abs(sin(_pos * 12.9898 + _step * 78.233) * 43758.5453);
-                    var _h2 = abs(sin(_pos * 39.3468 + _step * 11.135) * 24634.6345);
-                    if ((_h1 - floor(_h1)) < jitter_chance) {
-                        _cx += ((_h2 - floor(_h2)) < 0.5) ? -1 : 1;
+                    if (array_length(tv_shake_timer) <= _pos) {
+                        tv_shake_timer[_pos] = 0;
+                        tv_shake_dir[_pos]   = 0;
+                    }
+                    tv_shake_timer[_pos]--;
+                    if (tv_shake_timer[_pos] <= 0) {
+                        tv_shake_timer[_pos] = irandom_range(4, 8);
+                        tv_shake_dir[_pos]   = irandom(360);
+                    }
+                    if (tv_shake_timer[_pos] <= 2) {
+                        _cx += round(lengthdir_x(1, tv_shake_dir[_pos]));
+                        _cy += round(lengthdir_y(1, tv_shake_dir[_pos]));
                     }
                 }
             }
