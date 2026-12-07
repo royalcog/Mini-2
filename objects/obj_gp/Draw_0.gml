@@ -1,0 +1,1 @@
+// drawn by obj_gameshow_swordroute

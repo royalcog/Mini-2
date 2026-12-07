@@ -108,6 +108,76 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "ramb");
 			scr_tv_scene_break();
 		break;
+		
+		case "self_5":
+			scr_text("* Board 2.", "ramb");
+			scr_text("* It's...", "ramb");
+			scr_text("I will be waiting.", "eram");
+			scr_text("Kris knows there is something more to this game.", "eram");
+			scr_text("* Then why put 'em through this...", "ramb");
+			scr_text("Oh, you know why!", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* Play fair, at least.", "ramb");
+			scr_text("Only as much as I wish.", "eram");
+			scr_text("* ...", "ramb");
+			scr_text("* Why can't you", "ramb");
+				scr_text_interrupt();
+
+			scr_text("* Hey! What are you doing back here?", "gp");
+				scr_text_offscreen(1);
+			scr_text("* You know this area is off-limits!", "gp");
+				scr_text_wait(30);
+				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 17, 20, "out");   // 340px, braking stop
+
+			scr_text("* Oh, me?", "ramb");
+				scr_set_var_on_page(obj_ramb, "face", "front");
+			scr_text("* Sorry, luv, I'm just talking to...", "ramb");
+			scr_text("* ...myself, it seems.", "ramb");
+				scr_set_var_on_page(obj_ramb, "face", "back");   // looks at the TV
+
+			scr_text("* ...", "gp");
+				scr_set_var_on_page(obj_ramb, "face", "front");
+			scr_text("* Well, uh...", "gp");
+			scr_text("* I'm still gonna have to tell Ten", "gp");
+				scr_text_interrupt();
+			scr_text("* Let me...", "ramb");
+			scr_text("* Let me make a proposition.", "ramb");
+			scr_text("* ...?", "gp");
+			scr_text("* There's some spare...|* costumes...|* knockin' about back here.", "ramb");
+			scr_text("* I've been meaning to tell Tenna about Mike's absence, but...", "ramb");
+			scr_text("* ...Mike?", "gp");
+			scr_text("* ...", "ramb");
+			scr_text("* Long story short, we need someone to fill in for Mike.|* For now.", "ramb");
+			scr_text("* Without Tenna knowing, preferably.", "ramb");
+			scr_text("* How am I supposed to be someone I don't even...", "gp");
+			scr_text("* Just give it a go, eh, Pip?", "ramb");
+			scr_text("* I, uh...", "ramb");
+			scr_text("* If I give you these costumes, you won't tell Tenna I was back here...?", "ramb");
+			scr_text("* ...", "gp");
+			scr_text("* Why do I need multiple costumes?", "gp");
+			scr_text("* ...", "ramb");
+			scr_text("* Dunno, just...|* switch off between them?|* Give some to your friends?", "ramb");
+			scr_text("* ...", "gp");
+			scr_text("* ...please?", "ramb");
+			scr_text("* ...", "gp");
+			scr_text("* Alright.", "gp");
+			scr_text("* Cheers, luv.", "ramb");
+			scr_text("* I'll pop out in a tick and fetch 'em for you.", "ramb");
+				scr_char_move_after_textbox(obj_gp, obj_gp.sprite_index, false, 1, 0, 20, 20, false, 0.05, "in");   // zooms off right once the box closes
+
+				// no Z-starting the next case until he's gone
+				global.cutscene_lock = true;
+				scr_custom_call_after_textbox_delayed(function() {
+					global.cutscene_lock = false;
+				}, 20);
+		break;
+
+		case "self_6":
+			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				with (obj_gameshow_swordroute) tv_fade_out(90);
+			}, 30);
+		break;
 /*
 
 */

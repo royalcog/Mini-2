@@ -1,5 +1,11 @@
 if !ready { ready = true; exit; }
 accept_key = keyboard_check_pressed(ord("Z"));
+// Waiting before this page starts: no box, no typing, Z ignored
+if (page_wait[page] > 0)
+{
+    page_wait[page]--;
+    exit;
+}
 
 // apply facing for page 0
 if !page0_applied
@@ -35,17 +41,36 @@ if text_pause_timer <= 0
             _speed = text_cutoff_speed[page];
         }
 
-        if _check_char == "." || _check_char == "?" || _check_char == "!"
+        var _closers    = "\"')]";
+        var _next_char  = string_char_at(text[page], draw_char + 1);
+        var _at_gap     = (_next_char == " " || _next_char == "" || _next_char == "|");
+        var _is_closer  = string_pos(_check_char, _closers) > 0;
+
+        // For a closing quote/bracket, look back past any closers to the punctuation before them
+        var _punct = _check_char;
+        if (_is_closer)
+        {
+            var _k = draw_char - 1;
+            while (_k > 0 && string_pos(string_char_at(text[page], _k), _closers) > 0) _k--;
+            _punct = (_k > 0) ? string_char_at(text[page], _k) : "";
+        }
+
+        if (_punct == "." || _punct == "?" || _punct == "!") && (_is_closer || _check_char == _punct)
 		{
-		    var _next_char = string_char_at(text[page], draw_char + 1);
-		    if _next_char == " " || _next_char == "" || _next_char == "|"
+		    // pauses on the last mark before the gap: the punctuation itself,
+		    // or the closing quote/bracket that follows it
+		    if _at_gap
 		    {
 		        text_pause_timer = text_pause_time;
 		    }
 		}
-        else if _check_char == ","
+        else if _punct == ","
         {
-            text_pause_timer = text_pause_time / 2;
+            // half pause on the comma, or on the quote right after it
+            if (!_is_closer && string_pos(_next_char, _closers) == 0) || (_is_closer && _at_gap)
+            {
+                text_pause_timer = text_pause_time / 2;
+            }
         }
         else if _check_char != "*" && _check_char != " "
         {

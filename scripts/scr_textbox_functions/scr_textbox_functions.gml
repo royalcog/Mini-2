@@ -7,6 +7,7 @@ function scr_set_defaults_for_text()
 	on_tv[global.page_number] = false;
 	offscreen_side[global.page_number] = 0;
 	offscreen_y[global.page_number]    = 0.4;
+	page_wait[global.page_number] = 0;
 	
 		//variables for every letter/character
 	for (var c = 0; c < 500; c++)
@@ -1207,7 +1208,7 @@ function scr_text_offscreen(_side = 1, _y_frac = 0.4)
 /// Scene break on the TV: fade out, hold black, fade back in.
 /// The next case still starts on Z, but only once the fade-in is done.
 /// (all in frames: 60 = 1 second)
-function scr_tv_scene_break(_hold = 150, _out = 90, _in = 90, _lead = 30)
+function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30)
 {
     global.cutscene_lock = true;   // Z can't start the next case during the break
 
@@ -1224,6 +1225,12 @@ function scr_tv_scene_break(_hold = 150, _out = 90, _in = 90, _lead = 30)
     scr_custom_call_after_textbox_delayed(function() {
         global.cutscene_lock = false;
     }, _lead + _out + _hold + _in);
+}
+
+/// Hides the textbox for _frames before this line starts typing (for action between lines)
+function scr_text_wait(_frames)
+{
+    page_wait[global.page_number - 1] = _frames;
 }
 
 /// @param text
@@ -1399,6 +1406,11 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 				// drawn on the TV screen instead of in the textbox
 				scr_text_color_default(make_colour_rgb(126, 139, 190));
 				snd[global.page_number] = snd_empty;   // swap for Eram's voice blip when you have one
+			break;
+			
+			case "gp":
+				scr_text_color_default(make_colour_rgb(100, 188, 91));
+			    snd[global.page_number] = snd_empty;   // swap for Pippins' voice blip
 			break;
 			
 			case "empty":

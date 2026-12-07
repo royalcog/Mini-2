@@ -56,17 +56,27 @@ gpu_set_blendmode(bm_normal);
 // 4. Optional right-rim occluder
 if (draw_rim) draw_sprite_ext(spr_gameshow_tvRim_sidemarker, 0, x + 214, y - 104, 2, 2, 0, c_white, 1);
 
-// 5. Characters standing in front of the TV, with the Ch3 reflection
+// 5. Characters standing in front of the TV, with the Ch3 reflection.
+//    Sorted by feet position so whoever's further back (closer to the TV) draws first.
+var _chars = [];
 for (var i = 0; i < array_length(reflect); i++) {
-    with (reflect[i]) {
-        if (variable_instance_exists(id, "draw_char")) {
-            draw_char(x, y,  1, c_white, 1);
-            draw_char(x, y, -1, c_black, 0.8);
-        } else {
-            draw_self();
-            draw_sprite_ext(sprite_index, image_index, x, y + 2, image_xscale, image_yscale, image_angle, c_gray, 1);
-            draw_sprite_ext(sprite_index, image_index, x, y + sprite_height * 2 - 4, image_xscale, -image_yscale, image_angle, c_black, 0.8);
-        }
+    with (reflect[i]) array_push(_chars, id);
+}
+array_sort(_chars, function(a, b) { return a.y - b.y; });
+
+// reflections first, so a reflection never covers someone standing in front of it
+for (var i = 0; i < array_length(_chars); i++) {
+    with (_chars[i]) {
+        if (variable_instance_exists(id, "draw_char")) draw_char(x, y, -1, c_black, 0.8);
+        else draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, -image_yscale, image_angle, c_black, 0.8);
+    }
+}
+
+// then the characters, back to front
+for (var i = 0; i < array_length(_chars); i++) {
+    with (_chars[i]) {
+        if (variable_instance_exists(id, "draw_char")) draw_char(x, y, 1, c_white, 1);
+        else draw_self();
     }
 }
 
