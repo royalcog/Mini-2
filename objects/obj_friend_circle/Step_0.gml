@@ -1,5 +1,6 @@
 rx  = lerp(rx, rx_to, grow);
 ry  = lerp(ry, ry_to, grow);
+spin = lerp(spin, spin_to, spin_ease);
 ang += spin;
 bob_t++;
 

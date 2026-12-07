@@ -273,6 +273,45 @@ function scr_game_text(_text_id)
 			scr_text("* Don't do anything.|* Just stand there.", "friend");
 			scr_text("* ...?", "ramb");
 		break;
+		
+		case "self_10":
+			// faces close in a bit and start (slowly) circling; eerie music fades in quietly
+			with (obj_friend_circle) { fc_set(190, 125, 0.25, 0.01); max_on = 6; }
+			scr_scene_song_start(sng_inmemoriam, 4000, 0.35);
+			scr_text("* H-Hey...", "ramb");
+			scr_text("* Why are you...", "ramb");
+			scr_text("* Just stay still, friend.", "friend");
+			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				scr_scene_song_gain(0.55, 4000);   // music creeps up a bit
+			}, 0);
+		break;
+
+		case "self_11":
+			scr_text("* S-Stay back, you lot.", "ramb");
+			scr_text("* You don't need to... do anything hasty...", "ramb");
+			scr_text("* I've done everything you asked me to...", "ramb");
+			scr_text("* It's all worked out perfectly for you...", "ramb");
+			scr_text("* It's never perfect.", "friend");
+			scr_text("* Never has been, never will be.", "friend");
+			scr_text("* The only truth of the matter...", "friend");
+			scr_text("* Is that perfection is unreliable.|* Useless.|* Mundane.", "friend");
+			scr_text("* All that's reliable is...", "friend");
+			scr_text("* Acceptance.", "friend");
+		break;
+
+		case "self_12":
+			// music creeps up more; faces circle faster and close in, more of them showing
+			scr_scene_song_gain(0.8, 4000);
+			with (obj_friend_circle) { fc_set(140, 95, 0.8, 0.012); max_on = 8; face_max = 0.6; }
+			scr_text("* I c-can't... move...", "ramb");
+				scr_text_shake(0, 99);
+			scr_text("* S-Stay... back...", "ramb");
+				scr_text_shake(0, 99);
+			scr_custom_call_after_textbox_delayed(function() {
+				audio_play_sound(snd_friendlaugh, 5, false);   // Friend laugh
+			}, 10);
+		break;
 /*
 
 */

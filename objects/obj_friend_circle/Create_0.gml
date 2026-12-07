@@ -3,7 +3,9 @@ rx = 230;  ry = 150;                 // ring size
 rx_to = rx; ry_to = ry;
 grow  = 0.02;                        // how fast fc_set changes take effect
 ang   = 0;
-spin  = 0.15;                        // degrees per frame
+spin      = 0;                       // not circling yet
+spin_to   = 0;
+spin_ease = 0.008;                   // how gradually it speeds up / slows down
 
 face_spr   = spr_friend_lookforward;
 face_index = 1;
@@ -27,6 +29,6 @@ bob_t   = 0;
 leaving = false;
 
 fc_set = function(_rx, _ry, _spin, _grow = 0.02) {
-    rx_to = _rx; ry_to = _ry; spin = _spin; grow = _grow;
+    rx_to = _rx; ry_to = _ry; spin_to = _spin; grow = _grow;
 };
 fc_leave = function() { leaving = true; };   // all faces fade out, then it removes itself

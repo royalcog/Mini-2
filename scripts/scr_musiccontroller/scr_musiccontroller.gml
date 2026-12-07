@@ -146,3 +146,10 @@ function scr_scene_song_stop(_fade_ms = 1500)
     call_later(ceil(_fade_ms / 1000 * game_get_speed(gamespeed_fps)), time_source_units_frames,
         method({ inst: _inst }, function() { audio_stop_sound(inst); }));
 }
+
+/// changes the current scene song's volume over _fade_ms
+function scr_scene_song_gain(_gain, _fade_ms = 3000)
+{
+    if (!variable_global_exists("scene_song") || global.scene_song == noone) exit;
+    audio_sound_gain(global.scene_song, _gain, _fade_ms);
+}
