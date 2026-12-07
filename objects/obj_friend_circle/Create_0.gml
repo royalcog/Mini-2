@@ -32,3 +32,74 @@ fc_set = function(_rx, _ry, _spin, _grow = 0.02) {
     rx_to = _rx; ry_to = _ry; spin_to = _spin; grow = _grow;
 };
 fc_leave = function() { leaving = true; };   // all faces fade out, then it removes itself
+
+// laughing
+laugh_inst   = noone;
+face_laugh   = array_create(count, false);
+laugh_t      = array_create(count, 0);
+laugh_anim   = array_create(count, 0);
+laugh_spr    = spr_friend_laugh;
+laugh_speed  = 4;                    // frames per laugh-animation frame
+
+fc_laugh = function(_snd = snd_friendlaugh) {
+    laugh_inst = audio_play_sound(_snd, 5, false);
+    for (var i = 0; i < count; i++) {
+        face_laugh[i] = choose(true, false);
+        laugh_t[i]    = irandom_range(6, 30);
+        laugh_anim[i] = irandom(10);
+    }
+};
+
+// slowing to a stop, then staring at Ramb
+stare_pending = false;
+look_amt      = 0;                   // 0 = normal, 1 = pupils fully turned to Ramb
+look_to       = 0;
+look_speed    = 0.04;
+look_surf     = -1;
+
+// eye interiors of spr_friend_lookdown: [row, first x, last x] (sprite pixels)
+eye_y_rows = [[2,7,10],[3,6,11],[4,5,11],[5,5,11],[6,5,11],[7,6,9]];      // yellow eye
+eye_p_rows = [[2,18,21],[3,17,22],[4,17,22],[5,17,22],[6,17,22],[7,18,21]]; // pink eye
+
+fc_stare = function(_ease = 0.02) {
+    spin_to = 0;
+    spin_ease = _ease;
+    stare_pending = true;
+};
+
+// Draws one face with its pupils pointing in direction _dir (by _amt, 0..1)
+draw_look_face = function(_px, _py, _col, _a, _dir, _amt) {
+    var _s = scale;
+    var _w = 28 * _s, _h = 24 * _s;
+    if (!surface_exists(look_surf)) look_surf = surface_create(_w, _h);
+
+    // draw at full opacity into a small surface, so the repainted eyes don't double up when faded
+    surface_set_target(look_surf);
+    draw_clear_alpha(c_black, 0);
+    draw_sprite_ext(spr_friend_lookdown, 0, 14 * _s, 12 * _s, _s, _s, 0, _col, 1);
+
+    // repaint the eye interiors (wipes the sprite's own pupils)
+    var _f = 1 - face_dark;
+    draw_set_colour(make_colour_rgb(255 * _f, 242 * _f, 0));
+    for (var r = 0; r < array_length(eye_y_rows); r++) {
+        var _row = eye_y_rows[r];
+        draw_rectangle(_row[1] * _s, _row[0] * _s, (_row[2] + 1) * _s - 1, (_row[0] + 1) * _s - 1, false);
+    }
+    draw_set_colour(make_colour_rgb(255 * _f, 174 * _f, 201 * _f));
+    for (var r = 0; r < array_length(eye_p_rows); r++) {
+        var _row = eye_p_rows[r];
+        draw_rectangle(_row[1] * _s, _row[0] * _s, (_row[2] + 1) * _s - 1, (_row[0] + 1) * _s - 1, false);
+    }
+
+    // pupils: 2x2, starting centred, sliding toward _dir
+    var _dx = round(lengthdir_x(2 * _amt, _dir));
+    var _dy = round(lengthdir_y(2 * _amt, _dir));
+    if (abs(_dx) == 2 && abs(_dy) == 2) _dy = sign(_dy);   // keep them inside the round eye
+    draw_set_colour(c_black);
+    draw_rectangle((7 + _dx) * _s,  (4 + _dy) * _s, (9 + _dx) * _s - 1,  (6 + _dy) * _s - 1, false);
+    draw_rectangle((19 + _dx) * _s, (4 + _dy) * _s, (21 + _dx) * _s - 1, (6 + _dy) * _s - 1, false);
+    draw_set_colour(c_white);
+    surface_reset_target();
+
+    draw_surface_ext(look_surf, _px - 14 * _s, _py - 12 * _s, 1, 1, 0, c_white, _a);
+};

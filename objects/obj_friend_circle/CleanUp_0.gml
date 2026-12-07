@@ -1,0 +1,1 @@
+if (surface_exists(look_surf)) surface_free(look_surf);

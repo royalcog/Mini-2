@@ -394,6 +394,7 @@
     {"name":"obj_ralseicastle_courtyard","order":2,"path":"objects/obj_ralseicastle_courtyard/obj_ralseicastle_courtyard.yy",},
     {"name":"obj_ralseicastle_front","order":14,"path":"objects/obj_ralseicastle_front/obj_ralseicastle_front.yy",},
     {"name":"obj_ralseicastle_queenroom","order":10,"path":"objects/obj_ralseicastle_queenroom/obj_ralseicastle_queenroom.yy",},
+    {"name":"obj_ramb_possession","order":2,"path":"objects/obj_ramb_possession/obj_ramb_possession.yy",},
     {"name":"obj_rm_one_scene","order":1,"path":"objects/obj_rm_one_scene/obj_rm_one_scene.yy",},
     {"name":"obj_rm_three_scene","order":3,"path":"objects/obj_rm_three_scene/obj_rm_three_scene.yy",},
     {"name":"obj_rm_two_p5","order":1,"path":"objects/obj_rm_two_p5/obj_rm_two_p5.yy",},

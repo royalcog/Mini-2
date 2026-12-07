@@ -153,3 +153,22 @@ function scr_scene_song_gain(_gain, _fade_ms = 3000)
     if (!variable_global_exists("scene_song") || global.scene_song == noone) exit;
     audio_sound_gain(global.scene_song, _gain, _fade_ms);
 }
+
+/// gradually changes the scene song's speed/pitch to _pitch over _frames (1 = normal, 1.1 = 10% faster and higher)
+function scr_scene_song_pitch(_pitch, _frames = 240)
+{
+    if (!variable_global_exists("scene_song") || global.scene_song == noone) exit;
+    var _ctx = {
+        inst: global.scene_song,
+        from: audio_sound_get_pitch(global.scene_song),
+        to:   _pitch,
+        n:    max(1, _frames),
+        t:    0
+    };
+    var _ts = time_source_create(time_source_game, 1, time_source_units_frames,
+        method(_ctx, function() {
+            t++;
+            if (audio_is_playing(inst)) audio_sound_pitch(inst, lerp(from, to, min(1, t / n)));
+        }), [], _ctx.n);
+    time_source_start(_ts);
+}

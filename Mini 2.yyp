@@ -488,6 +488,7 @@
     {"id":{"name":"obj_ralseicastle_courtyard","path":"objects/obj_ralseicastle_courtyard/obj_ralseicastle_courtyard.yy",},},
     {"id":{"name":"obj_ralseicastle_front","path":"objects/obj_ralseicastle_front/obj_ralseicastle_front.yy",},},
     {"id":{"name":"obj_ralseicastle_queenroom","path":"objects/obj_ralseicastle_queenroom/obj_ralseicastle_queenroom.yy",},},
+    {"id":{"name":"obj_ramb_possession","path":"objects/obj_ramb_possession/obj_ramb_possession.yy",},},
     {"id":{"name":"obj_ramb","path":"objects/obj_ramb/obj_ramb.yy",},},
     {"id":{"name":"obj_redshape","path":"objects/obj_redshape/obj_redshape.yy",},},
     {"id":{"name":"obj_rm_one_scene","path":"objects/obj_rm_one_scene/obj_rm_one_scene.yy",},},

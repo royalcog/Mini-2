@@ -284,10 +284,12 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "ramb");
 			scr_custom_call_after_textbox_delayed(function() {
 				scr_scene_song_gain(0.55, 4000);   // music creeps up a bit
+				scr_scene_song_pitch(1.05, 240);   // and speeds up slightly
 			}, 0);
 		break;
 
 		case "self_11":
+			with (obj_friend_circle) { fc_set(165, 110, 0.525, 0.012); max_on = 8; face_max = 3.3; }
 			scr_text("* S-Stay back, you lot.", "ramb");
 			scr_text("* You don't need to... do anything hasty...", "ramb");
 			scr_text("* I've done everything you asked me to...", "ramb");
@@ -303,14 +305,39 @@ function scr_game_text(_text_id)
 		case "self_12":
 			// music creeps up more; faces circle faster and close in, more of them showing
 			scr_scene_song_gain(0.8, 4000);
+			scr_scene_song_pitch(1.12, 300);
 			with (obj_friend_circle) { fc_set(140, 95, 0.8, 0.012); max_on = 8; face_max = 0.6; }
 			scr_text("* I c-can't... move...", "ramb");
 				scr_text_shake(0, 99);
 			scr_text("* S-Stay... back...", "ramb");
 				scr_text_shake(0, 99);
 			scr_custom_call_after_textbox_delayed(function() {
-				audio_play_sound(snd_friendlaugh, 5, false);   // Friend laugh
+				with (obj_friend_circle) fc_laugh(snd_friendlaugh);   // Friend laugh, faces laughing at random
 			}, 10);
+		break;
+		
+		case "self_13":
+			scr_text("* Do not be afraid.", "friend");
+			scr_text("* Just think of it as a... vacation.", "friend");
+			scr_text("* ...", "ramb");
+				scr_text_shake(0, 99);
+			scr_text("* P-Please...", "ramb");
+				scr_text_shake(0, 99);
+			scr_custom_call_after_textbox_delayed(function() {
+				scr_scene_song_stop(0);                     // music cuts abruptly
+				with (obj_friend_circle) fc_stare();        // ring slows to a stop, then they stare at him
+			}, 0);
+		break;
+
+		case "self_14":
+			scr_text("* No...", "ramb");
+				scr_text_shake(0, 99);
+			scr_text("* NO", "ramb");
+				scr_text_shake(0, 99);
+				scr_text_interrupt();     // the scream cuts straight into the cutscene
+			scr_custom_call_after_textbox_delayed(function() {
+				instance_create_depth(0, 0, 0, obj_ramb_possession);
+			}, 0);
 		break;
 /*
 

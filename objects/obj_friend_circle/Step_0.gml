@@ -29,4 +29,27 @@ for (var i = 0; i < count; i++) {
     if (face_a[i] > 0.01) _all_gone = false;
 }
 
+// While the laugh plays, each face randomly switches between laughing and not
+var _laughing = (laugh_inst != noone && audio_is_playing(laugh_inst));
+for (var i = 0; i < count; i++) {
+    if (_laughing) {
+        if (--laugh_t[i] <= 0) {
+            face_laugh[i] = !face_laugh[i];
+            laugh_t[i]    = irandom_range(8, 35);
+        }
+        laugh_anim[i]++;
+    } else {
+        face_laugh[i] = false;
+    }
+}
+if (!_laughing) laugh_inst = noone;
+
+// Once the ring has fully slowed to a stop, the pupils turn to Ramb
+if (stare_pending && spin_to == 0 && abs(spin) < 0.01) {
+    spin = 0;
+    stare_pending = false;
+    look_to = 1;
+}
+look_amt = (look_amt < look_to) ? min(look_to, look_amt + look_speed) : max(look_to, look_amt - look_speed);
+
 if (leaving && _all_gone) instance_destroy();
