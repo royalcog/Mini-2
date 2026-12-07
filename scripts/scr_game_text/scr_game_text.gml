@@ -132,7 +132,8 @@ function scr_game_text(_text_id)
 				scr_text_tv_off();
 			scr_text("* You know this area is off-limits!", "gp");
 				scr_text_wait(42);
-				scr_char_move_on_page(obj_gp, obj_gp.sprite_index, false, -1, 0, 14.8125, 32, "out");   // 474px over 32 frames, stops at x 426
+				scr_char_move_on_page(obj_gp, spr_gp_expressions, false, -1, 0, 14.8125, 32, "out");   // 474px over 32 frames, stops at x 426
+				scr_set_var_on_page_delayed(obj_gp, "image_index", 1, 1);   // show frame 2 (index 1)
 
 			scr_text("* Oh, me?", "ramb");
 			scr_text("* Sorry, luv, I'm just talking to...", "ramb");
@@ -141,32 +142,43 @@ function scr_game_text(_text_id)
 				scr_obj_sprite_on_page(obj_gp, spr_gp_back, false);         // Pip turns to look at the TV
 
 			scr_text("* ...", "gp");
-				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes, false);  // turns back to Ramb
+				scr_obj_sprite_on_page(obj_gp, spr_gp_expressions, false);  // turns back to Ramb
+				scr_set_var_on_page_delayed(obj_gp, "image_index", 0, 1);   // show frame 2 (index 1)
 			scr_text("* Well, uh...", "gp");
 			scr_text("* I'm still gonna have to tell Ten", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes, false);
 				scr_text_interrupt();
 			scr_text("* Let me...", "ramb");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes_and_mouth, false);
 			scr_text("* Let me make a proposition.", "ramb");
 			scr_text("* ...?", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_one_eye_open, false);
 			scr_text("* There's some spare...|* costumes...|* knockin' about back here.", "ramb");
 			scr_text("* I've been meaning to tell Tenna about Mike's absence, but...", "ramb");
 			scr_text("* ...Mike?", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_expressions, false);  
 			scr_text("* ...", "ramb");
 			scr_text("* Long story short, we need someone to fill in for Mike.|* For now.", "ramb");
 			scr_text("* Without Tenna knowing, preferably.", "ramb");
 			scr_text("* How am I supposed to be someone I don't even...", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_expressions, false);  
+				scr_set_var_on_page_delayed(obj_gp, "image_index", 2, 1);   
 			scr_text("* Just give it a go, eh, Pip?", "ramb");
+				scr_set_var_on_page_delayed(obj_gp, "image_index", 0, 1);
 			scr_text("* I, uh...", "ramb");
 			scr_text("* If I give you these costumes, you won't tell Tenna I was back here...?", "ramb");
 			scr_text("* ...", "gp");
 			scr_text("* Why do I need multiple costumes?", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_skeptical, false);
 			scr_text("* ...", "ramb");
 			scr_text("* Dunno, just...|* switch off between them?|* Give some to your friends?", "ramb");
 			scr_text("* ...", "gp");
 			scr_text("* ...please?", "ramb");
 			scr_text("* ...", "gp");
 			scr_text("* Alright.", "gp");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes, false);
 			scr_text("* Cheers, luv.", "ramb");
+				scr_obj_sprite_on_page(obj_gp, spr_gp_closed_eyes_and_mouth, false);
 			scr_text("* I'll pop out in a tick and fetch 'em for you.", "ramb");
 				scr_char_move_after_textbox(obj_gp, obj_gp.sprite_index, false, 1, 0, 25, 20, false, 0.05, "in");
 

@@ -8,8 +8,8 @@ if (instance_exists(obj_textbox)) {
             for (var p = page + 1; p < array_length(on_tv); p++) if (on_tv[p]) { _ahead = true; break; }
             for (var p = 0;        p < page;               p++) if (on_tv[p]) _last = p;
             if (_cur) _stay = tv_stay_on[page];
-            if (tv_off_here[page]) other.tv_power_off();
             else if (_last >= 0) _stay = tv_stay_on[_last];
+            if (tv_off_here[page]) other.tv_power_off();
         }
     }
     if (_cur)                               { tv_power = 1; power_target = 1; }  // Eram talking: on
