@@ -146,7 +146,7 @@ array_sort(_chars, function(a, b) { return a.y - b.y; });
 for (var i = 0; i < array_length(_chars); i++) {
     with (_chars[i]) {
         if (variable_instance_exists(id, "draw_char")) draw_char(x, y, -1, c_black, 0.8);
-        else draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, -image_yscale, image_angle, c_black, 0.8);
+        else if (sprite_index >= 0) draw_sprite_ext(sprite_index, image_index, x, y, image_xscale, -image_yscale, image_angle, c_black, 0.8);
     }
 }
 
@@ -154,7 +154,7 @@ for (var i = 0; i < array_length(_chars); i++) {
 for (var i = 0; i < array_length(_chars); i++) {
     with (_chars[i]) {
         if (variable_instance_exists(id, "draw_char")) draw_char(x, y, 1, c_white, 1);
-        else draw_self();
+        else if (sprite_index >= 0) draw_self();
     }
 }
 

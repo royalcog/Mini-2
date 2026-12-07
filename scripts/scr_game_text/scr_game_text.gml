@@ -153,7 +153,7 @@ function scr_game_text(_text_id)
 			scr_text("* Let me make a proposition.", "ramb");
 			scr_text("* ...?", "gp");
 				scr_obj_sprite_on_page(obj_gp, spr_gp_one_eye_open, false);
-			scr_text("* There's some spare...|* costumes...|* knockin' about back here.", "ramb");
+			scr_text("* There's some spare... costumes... knockin' about back here.", "ramb");
 			scr_text("* I've been meaning to tell Tenna about Mike's absence, but...", "ramb");
 			scr_text("* ...Mike?", "gp");
 				scr_obj_sprite_on_page(obj_gp, spr_gp_expressions, false);  
@@ -171,7 +171,7 @@ function scr_game_text(_text_id)
 			scr_text("* Why do I need multiple costumes?", "gp");
 				scr_obj_sprite_on_page(obj_gp, spr_gp_skeptical, false);
 			scr_text("* ...", "ramb");
-			scr_text("* Dunno, just...|* switch off between them?|* Give some to your friends?", "ramb");
+			scr_text("* Dunno, just... switch off between them?|* Give some to your friends?", "ramb");
 			scr_text("* ...", "gp");
 			scr_text("* ...please?", "ramb");
 			scr_text("* ...", "gp");
