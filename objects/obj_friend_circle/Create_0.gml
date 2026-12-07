@@ -36,17 +36,24 @@ fc_leave = function() { leaving = true; };   // all faces fade out, then it remo
 // laughing
 laugh_inst   = noone;
 face_laugh   = array_create(count, false);
-laugh_t      = array_create(count, 0);
 laugh_anim   = array_create(count, 0);
 laugh_spr    = spr_friend_laugh;
-laugh_speed  = 4;                    // frames per laugh-animation frame
+laugh_speed  = 8;                    // frames per laugh-animation frame (higher = slower)
 
 fc_laugh = function(_snd = snd_friendlaugh) {
     laugh_inst = audio_play_sound(_snd, 5, false);
+
+    // pick a random number of the faces that are showing, and they laugh the whole time
+    var _visible = [];
     for (var i = 0; i < count; i++) {
-        face_laugh[i] = choose(true, false);
-        laugh_t[i]    = irandom_range(6, 30);
-        laugh_anim[i] = irandom(10);
+        face_laugh[i] = false;
+        if (face_on[i]) array_push(_visible, i);
+    }
+    array_shuffle_ext(_visible);
+    var _n = irandom_range(3, max(1, array_length(_visible)));
+    for (var k = 0; k < min(_n, array_length(_visible)); k++) {
+        face_laugh[_visible[k]] = true;
+        laugh_anim[_visible[k]] = irandom(laugh_speed * 2);   // out of sync with each other
     }
 };
 
@@ -67,37 +74,49 @@ fc_stare = function(_ease = 0.02) {
     stare_pending = true;
 };
 
+// Pixel-exact filled rectangle: covers x..x+w-1, y..y+h-1 with no missing edge
+px_rect = function(_x, _y, _w, _h) {
+    draw_primitive_begin(pr_trianglelist);
+    draw_vertex(_x,      _y);
+    draw_vertex(_x + _w, _y);
+    draw_vertex(_x,      _y + _h);
+    draw_vertex(_x + _w, _y);
+    draw_vertex(_x + _w, _y + _h);
+    draw_vertex(_x,      _y + _h);
+    draw_primitive_end();
+};
+
 // Draws one face with its pupils pointing in direction _dir (by _amt, 0..1)
 draw_look_face = function(_px, _py, _col, _a, _dir, _amt) {
     var _s = scale;
     var _w = 28 * _s, _h = 24 * _s;
     if (!surface_exists(look_surf)) look_surf = surface_create(_w, _h);
 
-    // draw at full opacity into a small surface, so the repainted eyes don't double up when faded
     surface_set_target(look_surf);
     draw_clear_alpha(c_black, 0);
+    draw_set_alpha(1);
     draw_sprite_ext(spr_friend_lookdown, 0, 14 * _s, 12 * _s, _s, _s, 0, _col, 1);
 
-    // repaint the eye interiors (wipes the sprite's own pupils)
+    // repaint the eye interiors (wipes the sprite's own pupils completely)
     var _f = 1 - face_dark;
     draw_set_colour(make_colour_rgb(255 * _f, 242 * _f, 0));
     for (var r = 0; r < array_length(eye_y_rows); r++) {
         var _row = eye_y_rows[r];
-        draw_rectangle(_row[1] * _s, _row[0] * _s, (_row[2] + 1) * _s - 1, (_row[0] + 1) * _s - 1, false);
+        px_rect(_row[1] * _s, _row[0] * _s, (_row[2] - _row[1] + 1) * _s, _s);
     }
     draw_set_colour(make_colour_rgb(255 * _f, 174 * _f, 201 * _f));
     for (var r = 0; r < array_length(eye_p_rows); r++) {
         var _row = eye_p_rows[r];
-        draw_rectangle(_row[1] * _s, _row[0] * _s, (_row[2] + 1) * _s - 1, (_row[0] + 1) * _s - 1, false);
+        px_rect(_row[1] * _s, _row[0] * _s, (_row[2] - _row[1] + 1) * _s, _s);
     }
 
-    // pupils: 2x2, starting centred, sliding toward _dir
+    // pupils: 2x2 sprite pixels, starting centred, sliding toward _dir
     var _dx = round(lengthdir_x(2 * _amt, _dir));
     var _dy = round(lengthdir_y(2 * _amt, _dir));
     if (abs(_dx) == 2 && abs(_dy) == 2) _dy = sign(_dy);   // keep them inside the round eye
     draw_set_colour(c_black);
-    draw_rectangle((7 + _dx) * _s,  (4 + _dy) * _s, (9 + _dx) * _s - 1,  (6 + _dy) * _s - 1, false);
-    draw_rectangle((19 + _dx) * _s, (4 + _dy) * _s, (21 + _dx) * _s - 1, (6 + _dy) * _s - 1, false);
+    px_rect((7 + _dx) * _s,  (4 + _dy) * _s, 2 * _s, 2 * _s);
+    px_rect((19 + _dx) * _s, (4 + _dy) * _s, 2 * _s, 2 * _s);
     draw_set_colour(c_white);
     surface_reset_target();
 

@@ -289,7 +289,7 @@ function scr_game_text(_text_id)
 		break;
 
 		case "self_11":
-			with (obj_friend_circle) { fc_set(165, 110, 0.525, 0.012); max_on = 8; face_max = 3.3; }
+			with (obj_friend_circle) { fc_set(165, 110, 0.525, 0.012); max_on = 8; face_max = 0.5; }
 			scr_text("* S-Stay back, you lot.", "ramb");
 			scr_text("* You don't need to... do anything hasty...", "ramb");
 			scr_text("* I've done everything you asked me to...", "ramb");

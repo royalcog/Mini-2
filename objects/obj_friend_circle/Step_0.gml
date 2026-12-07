@@ -29,15 +29,11 @@ for (var i = 0; i < count; i++) {
     if (face_a[i] > 0.01) _all_gone = false;
 }
 
-// While the laugh plays, each face randomly switches between laughing and not
+// The chosen faces laugh for as long as the laugh plays
 var _laughing = (laugh_inst != noone && audio_is_playing(laugh_inst));
 for (var i = 0; i < count; i++) {
     if (_laughing) {
-        if (--laugh_t[i] <= 0) {
-            face_laugh[i] = !face_laugh[i];
-            laugh_t[i]    = irandom_range(8, 35);
-        }
-        laugh_anim[i]++;
+        if (face_laugh[i]) laugh_anim[i]++;
     } else {
         face_laugh[i] = false;
     }
