@@ -245,7 +245,8 @@ power_on_frames  = 20;     // how fast it powers on
 power_off_frames = 26;     // how fast it shuts off
 off_light        = 0.3;    // how much room light remains with the screen off
 snd_tv_on        = noone;  // optional sounds, e.g. a CRT click / zap
-snd_tv_off       = noone;
+snd_tv_off     = snd_tv_turn_off;
+snd_tv_off_vol = 0.8;
 
 tv_update_power = function() {
     var _cur = false, _ahead = false;
