@@ -20,4 +20,4 @@ if (t == rush_end) {
 }
 
 if (t == laugh_at) audio_play_sound(snd_friendlaugh, 5, false);
-if (t >= end_at) instance_destroy();
+if (t == end_at) room_goto(rm_one);   // still black: straight into the church

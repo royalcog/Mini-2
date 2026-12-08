@@ -1,8 +1,19 @@
-obj_kris.face = RIGHT;
-obj_kris.image_speed = 0;
-obj_asgore.sprite_index = spr_asgore_police_right;
-obj_toriel.sprite_index = spr_toriel_walk_right_upset;
-obj_asgore.image_speed = 0;
-obj_carol.image_speed = 0;
-obj_rudy.image_speed = 0;
-obj_toriel.image_speed = 0;
+// Ramb, possessed, standing in the church facing us
+obj_ramb.tv_reflect = false;      // no TV here: he draws himself
+obj_ramb.face = "front";
+obj_ramb.possessed = true;
+obj_ramb.expression = "worried";
+
+// heavy haze (the Mini-1 dream filter, turned up)
+with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {
+    post_soft        = 0.6;
+    post_spread      = 2.2;
+    post_glow        = 1.4;
+    post_glow_spread = 10;
+    post_thresh      = 0.18;
+    vignette_alpha   = 0.9;
+    mote_alpha       = 0.25;
+}
+
+// black, then a slow fade into the haze
+instance_create_depth(0, 0, -9000, obj_haze_fade);

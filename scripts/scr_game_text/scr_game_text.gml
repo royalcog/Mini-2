@@ -339,6 +339,15 @@ function scr_game_text(_text_id)
 				instance_create_depth(0, 0, 0, obj_ramb_possession);
 			}, 0);
 		break;
+		
+		case "self_15":
+			scr_text("* Where...", "ramb");
+			scr_text("* Where are we?", "ramb");
+			scr_text("* Look above you.", "friend");
+			scr_custom_call_after_textbox_delayed(function() {
+				obj_ramb.face = "back";   // he turns around to look up
+			}, 20);
+		break;
 /*
 
 */

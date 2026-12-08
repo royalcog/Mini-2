@@ -12,8 +12,8 @@
   "name":"obj_dream_overlay",
   "overriddenProperties":[],
   "parent":{
-    "name":"Dreamy",
-    "path":"folders/Objects/Special Cutscenes/Dreamy.yy",
+    "name":"Fades_and_Overlays",
+    "path":"folders/Objects/Special Cutscenes/Fades_and_Overlays.yy",
   },
   "parentObjectId":null,
   "persistent":false,
