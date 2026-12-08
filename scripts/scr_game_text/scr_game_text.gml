@@ -308,9 +308,9 @@ function scr_game_text(_text_id)
 			scr_scene_song_pitch(1.12, 300);
 			with (obj_friend_circle) { fc_set(140, 95, 0.8, 0.012); max_on = 8; face_max = 0.6; }
 			scr_text("* I c-can't... move...", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 			scr_text("* S-Stay... back...", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_friend_circle) fc_laugh(snd_friendlaugh);   // Friend laugh, faces laughing at random
 			}, 10);
@@ -320,9 +320,9 @@ function scr_game_text(_text_id)
 			scr_text("* Do not be afraid.", "friend");
 			scr_text("* Just think of it as a... vacation.", "friend");
 			scr_text("* ...", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 			scr_text("* P-Please...", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 			scr_custom_call_after_textbox_delayed(function() {
 				scr_scene_song_stop(0);                     // music cuts abruptly
 				with (obj_friend_circle) fc_stare();        // ring slows to a stop, then they stare at him
@@ -333,7 +333,7 @@ function scr_game_text(_text_id)
 			scr_text("* No...", "ramb");
 				scr_text_shake(0, 99);
 			scr_text("* NO", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 				scr_text_interrupt();     // the scream cuts straight into the cutscene
 			scr_custom_call_after_textbox_delayed(function() {
 				instance_create_depth(0, 0, 0, obj_ramb_possession);
