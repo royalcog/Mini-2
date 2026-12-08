@@ -2,7 +2,7 @@
 obj_ramb.tv_reflect = false;      // no TV here: he draws himself
 obj_ramb.face = "front";
 obj_ramb.possessed = true;
-obj_ramb.expression = "worried";
+obj_ramb.expression = "annoyed";
 
 // heavy haze (the Mini-1 dream filter, turned up)
 with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {
@@ -17,3 +17,4 @@ with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {
 
 // black, then a slow fade into the haze
 instance_create_depth(0, 0, -9000, obj_haze_fade);
+instance_create_depth(0, 0, -9500, obj_glitch_pockets);

@@ -4,9 +4,14 @@ face = "back";        // "front" or "back" (back = facing the TV)
 head_index = 0;
 body_index = 0;
 
-possessed       = false;
-possess_alpha   = 0.32;   // how strongly Friend's face shows over his
-possess_t       = 0;
+possessed     = false;
+possess_t     = 0;
+orbit_count   = 3;        // faces circling his head
+orbit_rx      = 30;       // how wide the loop is
+orbit_ry      = 10;       // how "tilted" it looks (smaller = flatter)
+orbit_speed   = 1.4;      // degrees per frame
+orbit_alpha   = 0.55;     // how visible they are (front of the loop)
+orbit_scale   = 1;        // face size (1 = small, 2 = Ramb's scale)
 
 // Sprite pairs per facing. Add new expressions here as they come in.
 heads = {
@@ -30,13 +35,14 @@ draw_char = function(_x, _y, _flip, _col, _alpha) {
     // Offsets are the top-left of each piece in art pixels, relative to his feet.
     // Head goes first so the collar's outline sits over the chin.
     // Body first, head on top (matches Ch3)
-    var _head = heads[$ expression][$ face];
+    var _set  = heads[$ expression] ?? heads.happy;   // unknown expression -> happy instead of crashing
+    var _head = _set[$ face];
     var _body = bodies[$ face];
 
     // Body first, head on top (same join for front and back)
     var _parts = [
-        [_body, body_index, -11.5, -13],
-        [_head, head_index, -11.5, -32]
+        [_body, body_index, -13.5, -13],
+        [_head, head_index, -13.5, -32]
     ];
 
     for (var i = 0; i < 2; i++) {
