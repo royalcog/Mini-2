@@ -1,16 +1,18 @@
-var _p = glow_a * (0.9 + 0.1 * sin(t * 0.15));
+// the fountain's glow pouring up from the church below: soft, atmospheric
+if (glow_a <= 0) exit;
+var _vx = camera_get_view_x(view_camera[0]), _vy = camera_get_view_y(view_camera[0]);
+var _vw = camera_get_view_width(view_camera[0]), _vh = camera_get_view_height(view_camera[0]);
+var _p  = glow_a * (0.9 + 0.1 * sin(t * 0.04));     // slow breathing
+var _bx = _vx + src_x, _by = _vy + _vh;              // source: just below the bottom of the screen
+
 gpu_set_blendmode(bm_add);
 
-// soft pool of light in front of him
-draw_ellipse_colour(src_x - 110, src_y - 18, src_x + 110, src_y + 40,
-    merge_colour(c_black, glow_col, 0.5 * _p), c_black, false);
+// faint wash over the lower half of the screen, fading upward
+var _w = merge_colour(c_black, glow_col, 0.2 * _p);
+draw_rectangle_colour(_vx, _vy + _vh * 0.35, _vx + _vw, _by, c_black, c_black, _w, _w, false);
 
-// light dripping down, wavering
-for (var i = 0; i < array_length(drips); i++) {
-    var _d  = drips[i];
-    var _x  = round(src_x + _d.dx + sin(_d.ph) * 2);
-    var _len = _d.len * (0.85 + 0.15 * sin(_d.ph * 1.7));
-    var _top = merge_colour(c_black, glow_col, 0.55 * _p);
-    draw_rectangle_colour(_x, src_y, _x + _d.w - 1, src_y + _len, _top, _top, c_black, c_black, false);
-}
+// big soft bloom from below, then the core at the shaft's bottom
+draw_ellipse_colour(_bx - 340, _by - 260, _bx + 340, _by + 180, merge_colour(c_black, glow_col, 0.4 * _p), c_black, false);
+draw_ellipse_colour(_bx - 130, _by - 110, _bx + 130, _by + 70,  merge_colour(c_black, c_white,  0.3 * _p), c_black, false);
+
 gpu_set_blendmode(bm_normal);

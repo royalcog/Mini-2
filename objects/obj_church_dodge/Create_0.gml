@@ -2,22 +2,20 @@ global.cutscene_lock = true;
 t = 0;
 
 // --- timing (frames) ---
-exc_at     = 0;     // "!" pops
-hop_at     = 24;    // quick hop back out of the way
-hop_time   = 14;
-sword_at   = 40;    // swords start falling (he's already clear)
-stare      = 120;   // long enough that the fountain bursts (6.45s) just before he leaves
-back_time  = 40;    // backing into the doorway
+exc_at     = 0;     // "!" pops (he's still facing the door)
+hop_at     = 24;    // he hurries toward the door
+hop_time   = 18;
+sword_at   = 34;    // swords start falling behind him
+drift_time = 170;   // then he backs slowly the rest of the way
+turned     = false;
 
 // --- positions ---
-door_x1 = 318;  door_x2 = 546;   // the black doorway (room x)
-door_y  = 255;                   // his feet reaching this = he's in it
+door_x1 = 318;  door_x2 = 546;
+door_y  = 255;
 start_x = obj_ramb.x;  start_y = obj_ramb.y;
 hop_x   = start_x;     hop_y   = start_y - 70;
 goal_x  = 432;         goal_y  = 230;
-back_at = -1;                     // set once the last sword lands
-leave_t    = 0;
-leave_time = 12;   // quick fade to black before the room changes
+drift_at = hop_at + hop_time;
 
 // --- swords ---
 sword_spr   = spr_roark_sword2;
@@ -46,6 +44,3 @@ glow_a      = 0;
 glow_col    = make_colour_rgb(170, 200, 255);
 
 done = false;
-
-obj_ramb.face = "front";
-obj_ramb.expression = "surprised";

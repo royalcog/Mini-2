@@ -1,10 +1,23 @@
-// glow pooling where the swords hit
+// the fountain's glow: soft, atmospheric light from where the swords stuck
 if (glow_a > 0) {
     var _gx = start_x + 10, _gy = land_y;
+    var _p  = glow_a * (0.9 + 0.1 * sin(t * 0.04));     // slow breathing
+    var _vx = camera_get_view_x(view_camera[0]), _vy = camera_get_view_y(view_camera[0]);
+    var _vw = camera_get_view_width(view_camera[0]);
     gpu_set_blendmode(bm_add);
-    var _p = glow_a * (0.9 + 0.1 * sin(t * 0.2));
-    draw_ellipse_colour(_gx - 150, _gy - 40, _gx + 150, _gy + 40, merge_colour(c_black, glow_col, 0.55 * _p), c_black, false);
-    draw_ellipse_colour(_gx - 70,  _gy - 18, _gx + 70,  _gy + 18, merge_colour(c_black, c_white,  0.45 * _p), c_black, false);
+
+    // faint wash rising from the floor
+    var _w = merge_colour(c_black, glow_col, 0.18 * _p);
+    draw_rectangle_colour(_vx, _gy - 220, _vx + _vw, _gy + 60, c_black, c_black, _w, _w, false);
+
+    // a soft column of light climbing from the spot
+    var _c = merge_colour(c_black, glow_col, 0.22 * _p);
+    draw_rectangle_colour(_gx - 70, _vy, _gx, _gy, c_black, _c, _c, c_black, false);
+    draw_rectangle_colour(_gx, _vy, _gx + 70, _gy, _c, c_black, c_black, _c, false);
+
+    // big soft bloom, then the core
+    draw_ellipse_colour(_gx - 280, _gy - 110, _gx + 280, _gy + 70, merge_colour(c_black, glow_col, 0.35 * _p), c_black, false);
+    draw_ellipse_colour(_gx - 120, _gy - 40,  _gx + 120, _gy + 30, merge_colour(c_black, c_white, 0.30 * _p), c_black, false);
     gpu_set_blendmode(bm_normal);
 }
 
