@@ -1,10 +1,17 @@
-// the fountain carries on from exactly where the church's clock is
+// the fountain's light carries on from the church's clock; its sound waits for "What the..."
 var _pos = scr_fountain_time();
 fountain = -1;
-if (_pos < 19.29) {
-    fountain = audio_play_sound(snd_titanfountain, 1, false);
-    audio_sound_set_track_position(fountain, _pos);
-}
+glow_a   = scr_fountain_glow(_pos);
+glow_col = scr_fountain_colour(_pos);
+
+// starts the Titan sound at wherever the scene's clock is now
+fountain_sound_start = function() {
+    var _p = scr_fountain_time();
+    if (fountain == -1 && _p < 19.29) {
+        fountain = audio_play_sound(snd_titanfountain, 1, false);
+        audio_sound_set_track_position(fountain, _p);
+    }
+};
 glow_a   = scr_fountain_glow(_pos);
 glow_col = make_colour_rgb(170, 200, 255);
 

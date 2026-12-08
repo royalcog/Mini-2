@@ -1258,16 +1258,33 @@ function scr_text_tv_off()
     tv_off_here[global.page_number - 1] = true;
 }
 
-/// Brightness of the fountain's glow at a time (seconds) on the Titan scene's clock
-/// (4.1 = swords hit, matching snd_titanfountain; timings from obj_titan_spawn)
+/// Brightness of the fountain's light at a time (seconds) on the Titan scene's clock
 function scr_fountain_glow(_pos)
 {
-    if (_pos < 6.45) return 0;                                                // not spawned yet
-    if (_pos < 8.76) return (_pos - 6.45) / (8.76 - 6.45);                    // burst, rising
-    if (_pos < 14.87) return 1;                                               // full column
-    if (_pos < 19.3)  return lerp(1, 0.7, min(1, (_pos - 14.87) / 1));        // geyser fizzles, tower glows
-    if (_pos < 21.3)  return 0.7 * (1 - (_pos - 19.3) / 2);                   // petrifies: fades out
+    var _flash = (_pos >= 4.1 && _pos < 4.9) ? 0.5 * (1 - (_pos - 4.1) / 0.8) : 0;   // swords hit: white pool flash
+    if (_pos < 6.45) return _flash;
+    if (_pos < 8.76) return (_pos - 6.45) / (8.76 - 6.45);                         // burst, rising
+    if (_pos < 14.87) return 1;                                                    // full column
+    if (_pos < 19.3)  return lerp(1, 0.55, min(1, (_pos - 14.87) / 1));            // fizzles, the tower stands
+    if (_pos < 21.3)  return 0.55 * (1 - (_pos - 19.3) / 2);                       // petrifies: dies away
     return 0;
+}
+
+/// Colour of the fountain's light at a time (seconds) on the Titan scene's clock
+/// (colours sampled from the Ch4 Titan sprites)
+function scr_fountain_colour(_pos)
+{
+    var _white = c_white;
+    var _cyan  = make_colour_rgb(0, 224, 239);      // spr_titan_fountain_burst
+    var _mint  = make_colour_rgb(188, 239, 230);    // spr_titan_fountain_loop
+    var _tower = make_colour_rgb(110, 150, 160);    // cool grey-cyan while the tower stands
+    var _stone = make_colour_rgb(140, 140, 145);    // spr_tower_petrification
+
+    if (_pos < 6.45)  return _white;
+    if (_pos < 8.76)  return merge_colour(_cyan, _mint, (_pos - 6.45) / (8.76 - 6.45));
+    if (_pos < 14.87) return merge_colour(_mint, _cyan, 0.5 + 0.5 * sin(_pos * 5));    // shimmering column
+    if (_pos < 19.3)  return merge_colour(_cyan, _tower, min(1, (_pos - 14.87) / 1.5));
+    return merge_colour(_tower, _stone, min(1, (_pos - 19.3) / 0.6));
 }
 
 /// Seconds on the Titan scene's clock right now (set when the first sword hits)

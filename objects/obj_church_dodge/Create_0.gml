@@ -16,6 +16,8 @@ start_x = obj_ramb.x;  start_y = obj_ramb.y;
 hop_x   = start_x;     hop_y   = start_y - 70;
 goal_x  = 432;         goal_y  = 230;
 drift_at = hop_at + hop_time;
+leave_t    = 0;
+leave_time = 12;   // quick fade to black before the room changes
 
 // --- swords ---
 sword_spr   = spr_roark_sword2;

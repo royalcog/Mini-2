@@ -24,6 +24,24 @@ if (t >= drift_at) {
     obj_ramb.y = round(lerp(hop_y, goal_y, _e));
 }
 
+// the swords
+if (t >= sword_at) {
+    for (var i = 0; i < array_length(swords); i++) {
+        var _s = swords[i];
+        if (_s.stuck) continue;
+        _s.vy = min(sword_max, _s.vy + sword_accel);
+        _s.y += _s.vy;
+        var _tip = _s.y + (48 - sprite_get_yoffset(sword_spr)) * sword_scale;
+        if (_tip >= _s.land + sink) {
+            _s.y -= _tip - (_s.land + sink);
+            _s.stuck = true;
+            hit_count++;
+            audio_play_sound(impact_snd, 5, false);
+            if (hit_count == 1) global.fountain_clock0 = current_time - 4100;   // the clock starts at 4.1s
+        }
+    }
+}
+
 // the first sword hitting: he spins round to face them
 if (!turned && hit_count > 0) {
     turned = true;
@@ -33,6 +51,7 @@ if (!turned && hit_count > 0) {
 
 // the glow, on the fountain's clock
 if (variable_global_exists("fountain_clock0")) glow_a = scr_fountain_glow(scr_fountain_time());
+if (variable_global_exists("fountain_clock0")) glow_col = scr_fountain_colour(scr_fountain_time());
 
 // through the door once he's there AND the fountain has burst (so you see the glow start here)
 var _all_in = (hit_count >= array_length(swords));
@@ -44,7 +63,6 @@ if (!done && _all_in && scr_fountain_time() >= 6.6
 if (done) {
     leave_t++;
     if (leave_t >= leave_time) {
-        global.fountain_pos = 4.1 + (current_time - impact_time) / 1000;
         room_goto(rm_two);
     }
 }

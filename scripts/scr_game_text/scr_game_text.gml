@@ -375,6 +375,24 @@ function scr_game_text(_text_id)
 				instance_create_depth(0, 0, -100, obj_church_dodge);
 			}, 0);
 		break;
+		
+		case "self_17":
+			scr_text("* What the...", "ramb");
+				scr_text_interrupt();     // the Titan cuts him off
+			scr_custom_call_after_textbox_delayed(function() {
+				with (obj_melt_in) fountain_sound_start();   // the Titan forming
+			}, 0);
+		break;
+
+		case "self_18":
+			scr_text("* That...", "ramb");
+			scr_text("* That thing'll flatten 'em, you...", "ramb");
+			scr_text("* They'll defeat it.|* It's just a matter of time.", "friend");
+			scr_text("* So why spawn it...?", "ramb");
+			scr_text("* So you have enough time to finish making these Prophecy glasses.", "friend");
+			scr_text("* Let's get a move on, shall we?", "friend");
+			scr_text("* ...", "ramb");
+		break;
 /*
 
 */
