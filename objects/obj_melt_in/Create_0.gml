@@ -1,7 +1,10 @@
-// the fountain carries on from exactly where the church left it
-var _pos = variable_global_exists("fountain_pos") ? global.fountain_pos : 4.1;
-fountain = audio_play_sound(snd_titanfountain, 1, false);
-audio_sound_set_track_position(fountain, _pos);
+// the fountain carries on from exactly where the church's clock is
+var _pos = scr_fountain_time();
+fountain = -1;
+if (_pos < 19.29) {
+    fountain = audio_play_sound(snd_titanfountain, 1, false);
+    audio_sound_set_track_position(fountain, _pos);
+}
 glow_a   = scr_fountain_glow(_pos);
 glow_col = make_colour_rgb(170, 200, 255);
 

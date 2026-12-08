@@ -30,14 +30,14 @@ if (t >= sword_at) {
             _s.stuck = true;
             hit_count++;
             audio_play_sound(impact_snd, 5, false);
-            if (hit_count == 1) impact_time = current_time;                 // the fountain clock starts
+            if (hit_count == 1) global.fountain_clock0 = current_time - 4100;   // the clock starts at 4.1s
             if (hit_count == array_length(swords)) back_at = t + stare;    // all in: stare, then back away
         }
     }
 }
 
 // the glow, on the fountain's clock
-if (impact_time >= 0) glow_a = scr_fountain_glow(4.1 + (current_time - impact_time) / 1000);
+if (variable_global_exists("fountain_clock0")) glow_a = scr_fountain_glow(scr_fountain_time());
 
 // phase 2: backing into the doorway
 if (back_at >= 0 && t >= back_at) {

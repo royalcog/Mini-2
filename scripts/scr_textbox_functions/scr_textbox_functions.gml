@@ -1258,15 +1258,23 @@ function scr_text_tv_off()
     tv_off_here[global.page_number - 1] = true;
 }
 
-/// How bright the fountain's glow is at a point in snd_titanfountain (seconds)
-/// 4.1 = swords hit, 6.45 = the burst, 8.76 = full column
+/// Brightness of the fountain's glow at a time (seconds) on the Titan scene's clock
+/// (4.1 = swords hit, matching snd_titanfountain; timings from obj_titan_spawn)
 function scr_fountain_glow(_pos)
 {
-    if (_pos < 4.1) return 0;
-    var _rise  = clamp((_pos - 4.1) / (8.76 - 4.1), 0, 1);     // builds toward the column
-    var _flash = max(0, 1 - (_pos - 4.1) / 0.4) * 0.5;         // a flash right at impact
-    var _burst = max(0, 1 - abs(_pos - 6.45) / 0.5) * 0.3;     // a swell at the burst
-    return 0.35 + 0.65 * _rise + _flash + _burst;
+    if (_pos < 6.45) return 0;                                                // not spawned yet
+    if (_pos < 8.76) return (_pos - 6.45) / (8.76 - 6.45);                    // burst, rising
+    if (_pos < 14.87) return 1;                                               // full column
+    if (_pos < 19.3)  return lerp(1, 0.7, min(1, (_pos - 14.87) / 1));        // geyser fizzles, tower glows
+    if (_pos < 21.3)  return 0.7 * (1 - (_pos - 19.3) / 2);                   // petrifies: fades out
+    return 0;
+}
+
+/// Seconds on the Titan scene's clock right now (set when the first sword hits)
+function scr_fountain_time()
+{
+    if (!variable_global_exists("fountain_clock0")) return 0;
+    return (current_time - global.fountain_clock0) / 1000;
 }
 
 /// @param text

@@ -1,5 +1,5 @@
 t++;
-if (audio_is_playing(fountain)) glow_a = scr_fountain_glow(audio_sound_get_track_position(fountain));
+glow_a = scr_fountain_glow(scr_fountain_time());
 fade_in = max(0, fade_in - 1 / fade_time);
 
 for (var i = 0; i < array_length(drips); i++) {

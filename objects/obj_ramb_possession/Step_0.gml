@@ -4,10 +4,12 @@ t++;
 var _f = t - flash_start;
 if (_f == 0 || _f == 8) {
     var _snd = audio_play_sound(snd_flash, 5, false);
+    audio_sound_set_track_position(_snd, 0.27);   // skip the sound's built-in silence
     audio_sound_pitch(_snd, flash_pitches[_f div 8]);
 }
 if (t == hold_start) {
     var _snd = audio_play_sound(snd_hold, 5, false);
+    audio_sound_set_track_position(_snd, 0.27);
     audio_sound_pitch(_snd, hold_pitch);
 }
 

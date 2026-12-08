@@ -6,7 +6,7 @@ exc_at     = 0;     // "!" pops
 hop_at     = 24;    // quick hop back out of the way
 hop_time   = 14;
 sword_at   = 40;    // swords start falling (he's already clear)
-stare      = 90;    // frames he stares after the last sword hits, while the glow grows
+stare      = 120;   // long enough that the fountain bursts (6.45s) just before he leaves
 back_time  = 40;    // backing into the doorway
 
 // --- positions ---
