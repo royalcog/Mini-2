@@ -348,6 +348,30 @@ function scr_game_text(_text_id)
 				obj_ramb.face = "back";   // he turns around to look up
 			}, 20);
 		break;
+		
+		case "self_16":
+			scr_text("* Is that...?", "ramb");
+			scr_text("* What are they doing here...", "ramb");
+			scr_text("* What am... I... doing here...?", "ramb");
+			scr_text("* We have some work to do.", "friend");
+			scr_text("* You know the Last Prophecy, do you not?", "friend");
+			scr_text("* Y-Yeah...?", "ramb");
+			scr_text("* We need the heroes to see it after battling the Titan that will spawn shortly.", "friend");
+			scr_text("* But...", "ramb");
+			scr_text("* How did I...", "ramb");
+			scr_text("* Never mind the \"ifs\", Ramb.|* Focus on the now.", "friend");
+			scr_text("* Can't you...", "ramb");
+			scr_text("* Can't you just", "ramb");
+				scr_text_interrupt();
+			scr_text("* My physical being is not here at the moment.", "friend");
+			scr_text("* So I would like you to put up the murals for me.", "friend");
+			scr_text("* Do they... need to see it?", "ramb");
+			scr_text("* It's very crucial, yes.", "friend");
+			scr_text("* ...", "ramb");
+			scr_text("* I'd suggest moving out of the way.", "friend");
+			scr_text("* Moving away from what", "ramb");
+				scr_text_interrupt();     // cut off by the swords
+		break;
 /*
 
 */
