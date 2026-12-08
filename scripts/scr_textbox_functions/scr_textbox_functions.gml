@@ -1258,6 +1258,17 @@ function scr_text_tv_off()
     tv_off_here[global.page_number - 1] = true;
 }
 
+/// How bright the fountain's glow is at a point in snd_titanfountain (seconds)
+/// 4.1 = swords hit, 6.45 = the burst, 8.76 = full column
+function scr_fountain_glow(_pos)
+{
+    if (_pos < 4.1) return 0;
+    var _rise  = clamp((_pos - 4.1) / (8.76 - 4.1), 0, 1);     // builds toward the column
+    var _flash = max(0, 1 - (_pos - 4.1) / 0.4) * 0.5;         // a flash right at impact
+    var _burst = max(0, 1 - abs(_pos - 6.45) / 0.5) * 0.3;     // a swell at the burst
+    return 0.35 + 0.65 * _rise + _flash + _burst;
+}
+
 /// @param text
 /// @param [character]
 /// @param [index]

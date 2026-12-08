@@ -1,8 +1,7 @@
 // Eye flashes: 3 quick flickers, a gap, then a held glow that fades out under the laugh
 var _f = t - flash_start;
-var _on = (_f >= 0  && _f < 4)
-       || (_f >= 8  && _f < 12)
-       || (_f >= 16 && _f < 20)
+var _on = (_f >= 0 && _f < 4)
+       || (_f >= 8 && _f < 12)
        || (t >= hold_start);
 if (!_on) exit;
 

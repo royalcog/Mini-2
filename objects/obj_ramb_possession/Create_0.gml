@@ -3,14 +3,14 @@ t = 0;
 // timings (frames)
 rush_end    = 36;                         // faces finish rushing into him -> everything goes dark
 flash_start = rush_end + 40;              // eyes start flashing after a beat of black
-hold_start  = flash_start + 28;           // the final flash that stays on
+hold_start  = flash_start + 20;  
 laugh_at    = hold_start + 25;            // laugh starts while the eyes are still lit
 fade_len    = 70;                         // eyes fade out over this, under the laugh
-end_at      = laugh_at + fade_len + 60;
+end_at      = laugh_at + fade_len + 300;    // ~5s of black before the church
 
 // flash sounds: quick flickers rise in pitch, the held one lands lower
 snd_flash       = snd_eye_telegraph;
-flash_pitches   = [1.0, 1.1, 1.2];
+flash_pitches   = [1.0, 1.15];
 snd_hold        = snd_eye_telegraph;      // try snd_dark_odd or snd_hypnosis for a droning hold
 hold_pitch      = 0.8;
 

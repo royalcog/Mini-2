@@ -2,7 +2,7 @@ t++;
 
 // a sound on each flash
 var _f = t - flash_start;
-if (_f == 0 || _f == 8 || _f == 16) {
+if (_f == 0 || _f == 8) {
     var _snd = audio_play_sound(snd_flash, 5, false);
     audio_sound_pitch(_snd, flash_pitches[_f div 8]);
 }

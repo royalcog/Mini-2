@@ -363,14 +363,17 @@ function scr_game_text(_text_id)
 			scr_text("* Can't you...", "ramb");
 			scr_text("* Can't you just", "ramb");
 				scr_text_interrupt();
-			scr_text("* My physical being is not here at the moment.", "friend");
+			scr_text("* Our physical being is not here at the moment.", "friend");
 			scr_text("* So I would like you to put up the murals for me.", "friend");
 			scr_text("* Do they... need to see it?", "ramb");
 			scr_text("* It's very crucial, yes.", "friend");
 			scr_text("* ...", "ramb");
 			scr_text("* I'd suggest moving out of the way.", "friend");
 			scr_text("* Moving away from what", "ramb");
-				scr_text_interrupt();     // cut off by the swords
+				scr_text_interrupt();     // cut off by the sword
+			scr_custom_call_after_textbox_delayed(function() {
+				instance_create_depth(0, 0, -100, obj_church_dodge);
+			}, 0);
 		break;
 /*
 
