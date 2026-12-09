@@ -413,8 +413,40 @@ function scr_game_text(_text_id)
 			scr_text("* When will this nightmare end?", "ramb");
 			scr_text("* ...", "ramb");
 			scr_custom_call_after_textbox_delayed(function() {
+				global.cutscene_lock = true;            // no Z during the fade/room change
 				with (obj_ramb_silhouette) sil_off();   // slowly fades out, leaving pure black
 			}, 0);
+			scr_custom_call_after_textbox_delayed(function() {
+				room_goto(rm_three);                    // ~3s fade + ~1s of black, then Chapter 5
+			}, 230);
+			
+		case "self_20":
+			scr_text("* Huh...", "ramb");
+			scr_text("* Where am I... now...?", "ramb");
+			scr_text("* Flower Castle!|* Home of the so-called beloved \"Flowery\"!", "friend");
+			scr_text("* And where you'll be causing more of a ruckus for the party!", "friend");
+			scr_text("* Why...", "ramb");
+			scr_text("* We need the prince to reveal his true power.", "friend");
+			scr_text("* This is the only effective way to do it.", "friend");
+			scr_text("* You want me to... attack them?", "ramb");
+			scr_text("* That's...", "ramb");
+			scr_text("* Don't make me", "friend");
+				scr_text_interrupt();     // he cuts in
+			scr_text("* No, I'll... I'll do it.", "ramb");
+			scr_text("* Just...", "ramb");
+			scr_text("* ...", "ramb");
+			scr_text("* I'm waiting.", "friend");
+			scr_text("* Oh, and make sure it blends in with the other attacks!", "friend");
+			scr_text("* But I don't...", "ramb");
+			scr_text("* Just throw something at them.", "friend");
+			scr_text("* ...Okay.", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				instance_create_depth(0, 0, 0, obj_shuriken);   // summons it, throws it, opens self_21 on its own
+			}, 20);
+		break;
+		
+		case "self_21":
+			scr_text("* SUSIE!", "ralsei", noone, noone, false, true);   // offscreen: Ralsei's voice, no portrait
 		break;
 /*
 

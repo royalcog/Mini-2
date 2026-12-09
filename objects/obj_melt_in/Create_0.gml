@@ -27,3 +27,8 @@ fade_time = 15;
 src_x = 420;   // the light comes up from below the bottom of the shaft, under Ramb
 t = 0;
 global.cutscene_lock = true;
+
+// the petrify, as usual: nothing after it (too high up for Ramb to hear)
+petrify_at   = 19.3;    // on the fountain clock, same as Part 4
+petrify_done = false;
+petrify2_in  = -1;      // countdown to the second hit
