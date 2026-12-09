@@ -38,14 +38,16 @@ switch (state) {
 
     case "gone":
         if (t >= gone_wait) {
+            global.textbox_plat = true;      // Ralsei's line uses the climb's special textbox
             create_textbox("self_21");
-            global.dialogue_self = 21;   // so the next Z opens self_22
+            global.dialogue_self = 21;       // so the next Z opens self_22
             state = "talk";
         }
     break;
 
     case "talk":
         if (!instance_exists(obj_textbox)) {
+            global.textbox_plat = false;     // back to the normal box for Ramb/Friend
             state = "blast"; t = 0;
             audio_play_sound(snd_firespell, 5, false);
         }

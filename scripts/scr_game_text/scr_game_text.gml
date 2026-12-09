@@ -449,6 +449,52 @@ function scr_game_text(_text_id)
 		case "self_21":
 			scr_text("* SUSIE!", "ralsei", noone, noone, false, true);   // offscreen: Ralsei's voice, no portrait
 		break;
+		
+		case "self_22":
+			scr_text("* ...", "ramb");
+			scr_text("* Good, good.", "friend");
+			scr_text("* Listen.", "friend");
+			scr_text("* We will need you again tomorrow.", "friend");
+			scr_text("* There is a... reveal... we need your physical help fine tuning.", "friend");
+			scr_text("* Just let me die...", "ramb");
+				scr_set_var_on_page(obj_ramb, "expression", "annoyed");
+			scr_text("* Oh, but the fun is just getting started!", "friend");
+			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				global.cutscene_lock = true;   // no Z until it's black
+				if (!instance_exists(obj_blackout)) instance_create_depth(0, 0, -9600, obj_blackout);
+				with (obj_blackout) fade(1, 90);   // fade to black
+			}, 20);
+			scr_set_var_after_textbox_delayed(noone, "cutscene_lock", false, 20 + 90 + 30);   // black, a beat, then Z can go on
+		break;
+		
+		case "self_23":
+			if (!instance_exists(obj_ramb_silhouette)) instance_create_depth(0, 0, -9700, obj_ramb_silhouette);
+			with (obj_ramb_silhouette) ramb_glitch = true;
+			scr_text("* C'mon...", "ramb");
+			scr_text("* I'm not gonna...", "ramb");
+			scr_text("* Every bit of me's achin'...", "ramb");
+			scr_text("* The pits of hell are calling my name...", "ramb");
+			scr_text("* Why am I doing this...?", "ramb");
+			scr_text("* There is... no benefit...", "ramb");
+			scr_text("* It's all just...", "ramb");
+			scr_text("* It's all ever been...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				global.cutscene_lock = true;
+				with (obj_ramb_silhouette) sil_off();   // slowly fades out, leaving pure black
+			}, 0);
+			scr_set_var_after_textbox_delayed(noone, "cutscene_lock", false, 170 + 30);   // ~3s fade, a beat of black
+		break;
+		
+		case "self_24":
+			scr_text("* A game.", "ramb");
+			scr_text("* A stupid, stupid game of hurting.", "ramb");
+			scr_text("* Well, y'know what?", "ramb");
+			scr_text("* I'm done.", "ramb");
+			scr_text("* It's over.", "ramb");
+			scr_text("* Do what you will.", "ramb");
+			scr_text("* ...", "ramb");
+		break;
 /*
 
 */

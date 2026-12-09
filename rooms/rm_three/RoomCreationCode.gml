@@ -1,7 +1,8 @@
 // Ramb on the roof above the top platform
 obj_ramb.tv_reflect = false;      // no TV here: he draws himself
 obj_ramb.face = "front";
-obj_ramb.expression = "happy";
+obj_ramb.expression = "annoyed";
+obj_ramb.possessed = true;
 
 // heavy haze (same as the church)
 with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {

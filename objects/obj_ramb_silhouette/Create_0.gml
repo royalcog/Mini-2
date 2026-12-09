@@ -43,3 +43,11 @@ make_noise = function() {
 
 // slow fade out by default (0.006 = about 3 seconds)
 sil_off = function(_speed = 0.006) { sil_target = 0; sil_speed = _speed; };
+
+// extra glitching on Ramb himself (off unless turned on)
+ramb_glitch = false;
+ramb_chance = 6;      // roughly 1-in-this per frame that a pocket lands on him (general ones are 1-in-30)
+ramb_max    = 4;      // how many can be on him at once
+rpockets    = [];
+jit_x       = 0;      // whole-figure jitter
+jit_t       = 0;

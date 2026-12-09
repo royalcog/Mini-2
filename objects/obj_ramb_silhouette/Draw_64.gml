@@ -4,7 +4,7 @@ var _gw = display_get_gui_width(), _gh = display_get_gui_height();
 if (!surface_exists(sil_surf)) sil_surf = surface_create(_gw, _gh);
 if (!surface_exists(noise_surf)) make_noise();
 
-var _scx    = _gw / 2;
+var _scx    = _gw / 2 + jit_x;
 var _feet   = _gh / 2 + 16 * obj_ramb.scale;
 var _mid    = _feet - 16 * obj_ramb.scale;
 var _breath = 0.8 + sin(current_time / 900) * 0.2;
@@ -67,15 +67,16 @@ surface_reset_target();
 draw_surface_ext(sil_surf, 0, 0, 1, 1, 0, c_white, sil_alpha);
 
 // --- glitch pockets, cut from the scene itself ---
-for (var i = 0; i < array_length(pockets); i++) {
-    var _p = pockets[i];
+var _all = array_concat(pockets, rpockets);
+for (var i = 0; i < array_length(_all); i++) {
+    var _p = _all[i];
     switch (_p.kind) {
         case "tear":     // the strip slides sideways
             draw_surface_part_ext(sil_surf, _p.x, _p.y, _p.w, _p.h, _p.x + _p.off, _p.y, 1, 1, c_white, sil_alpha);
         break;
 
         case "split":    // red and blue pull apart
-            var _o = sign(_p.off) * 3;
+            var _o = sign(_p.off) * ((_p[$ "big"] == true) ? 6 : 3);
             gpu_set_colorwriteenable(true, false, false, false);
             draw_surface_part_ext(sil_surf, _p.x, _p.y, _p.w, _p.h, _p.x - _o, _p.y, 1, 1, c_white, sil_alpha);
             gpu_set_colorwriteenable(false, false, true, false);
