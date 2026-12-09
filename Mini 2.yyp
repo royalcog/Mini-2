@@ -1418,6 +1418,7 @@
     {"id":{"name":"spr_ramb_body_back","path":"sprites/spr_ramb_body_back/spr_ramb_body_back.yy",},},
     {"id":{"name":"spr_ramb_body_front","path":"sprites/spr_ramb_body_front/spr_ramb_body_front.yy",},},
     {"id":{"name":"spr_ramb_head_annoyed","path":"sprites/spr_ramb_head_annoyed/spr_ramb_head_annoyed.yy",},},
+    {"id":{"name":"spr_ramb_head_back_up","path":"sprites/spr_ramb_head_back_up/spr_ramb_head_back_up.yy",},},
     {"id":{"name":"spr_ramb_head_back","path":"sprites/spr_ramb_head_back/spr_ramb_head_back.yy",},},
     {"id":{"name":"spr_ramb_head_happy_front","path":"sprites/spr_ramb_head_happy_front/spr_ramb_head_happy_front.yy",},},
     {"id":{"name":"spr_ramb_head_surprised","path":"sprites/spr_ramb_head_surprised/spr_ramb_head_surprised.yy",},},

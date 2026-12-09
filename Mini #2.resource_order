@@ -1186,6 +1186,7 @@
     {"name":"spr_ralseicastle","order":1,"path":"sprites/spr_ralseicastle/spr_ralseicastle.yy",},
     {"name":"spr_ramb_body_back","order":2,"path":"sprites/spr_ramb_body_back/spr_ramb_body_back.yy",},
     {"name":"spr_ramb_head_annoyed","order":4,"path":"sprites/spr_ramb_head_annoyed/spr_ramb_head_annoyed.yy",},
+    {"name":"spr_ramb_head_back_up","order":6,"path":"sprites/spr_ramb_head_back_up/spr_ramb_head_back_up.yy",},
     {"name":"spr_ramb_head_back","order":3,"path":"sprites/spr_ramb_head_back/spr_ramb_head_back.yy",},
     {"name":"spr_ramb_head_happy_front","order":1,"path":"sprites/spr_ramb_head_happy_front/spr_ramb_head_happy_front.yy",},
     {"name":"spr_ramb_head_surprised","order":5,"path":"sprites/spr_ramb_head_surprised/spr_ramb_head_surprised.yy",},
