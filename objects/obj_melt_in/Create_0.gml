@@ -1,9 +1,12 @@
-// the fountain's light carries on from the church's clock; its sound waits for "What the..."
-sound_from = 0;   // where in snd_titanfountain to start (seconds): 0 = the very top
+// the fountain's light holds where the church left it; its sound starts at the burst, right as Ramb gets cut off
+hold_pos   = scr_fountain_time();   // where the light is when we arrive
+sound_from = 6.45;                  // the moment the fountain is created in snd_titanfountain
+sound_t0   = -1;                    // -1 = sound hasn't started yet
+fountain   = -1;
 
 fountain_pos = function() {
-    if (sound_t0 < 0) return hold_pos;
-    return max(hold_pos, sound_from + (current_time - sound_t0) / 1000);
+    if (sound_t0 < 0) return hold_pos;                        // before "What the": hold
+    return sound_from + (current_time - sound_t0) / 1000;    // after: locked to the sound
 };
 
 fountain_sound_start = function() {
@@ -13,7 +16,7 @@ fountain_sound_start = function() {
         sound_t0 = current_time;
     }
 };
-glow_a   = scr_fountain_glow(_pos);
+glow_a   = scr_fountain_glow(hold_pos);
 glow_col = make_colour_rgb(170, 200, 255);
 
 // quick fade in

@@ -6,4 +6,40 @@ sil_glow_col = make_color_rgb(110, 130, 210);  // his glow
 sil_glow     = 1;
 sil_face     = "front";
 
-sil_off = function(_speed = 0.03) { sil_target = 0; sil_speed = _speed; };
+// static (same feel as the first silhouette)
+grain    = 0.05;                               // film grain strength
+mote_col = make_color_rgb(150, 160, 210);
+motes = [];
+var _gw = display_get_gui_width(), _gh = display_get_gui_height();
+repeat (45) {
+    array_push(motes, {
+        x: random(_gw), y: random(_gh),
+        spd: random_range(0.08, 0.35),
+        ph: random(2 * pi),
+        sz: choose(1, 1, 2)
+    });
+}
+
+// glitching (same as the church)
+pockets     = [];
+chance      = 30;        // roughly 1-in-this per frame that a new pocket appears
+max_pockets = 3;
+
+sil_surf   = -1;
+noise_surf = -1;
+make_noise = function() {
+    noise_surf = surface_create(64, 64);
+    var _buf = buffer_create(64 * 64 * 4, buffer_fixed, 1);
+    for (var i = 0; i < 64 * 64; i++) {
+        var _v = irandom(255);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, _v);
+        buffer_write(_buf, buffer_u8, 255);
+    }
+    buffer_set_surface(_buf, noise_surf, 0);
+    buffer_delete(_buf);
+};
+
+// slow fade out by default (0.006 = about 3 seconds)
+sil_off = function(_speed = 0.006) { sil_target = 0; sil_speed = _speed; };

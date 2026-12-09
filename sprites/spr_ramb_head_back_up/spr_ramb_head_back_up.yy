@@ -23,7 +23,7 @@
   ],
   "name":"spr_ramb_head_back_up",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"Ramb",
     "path":"folders/Sprites/Characters/Ramb.yy",
@@ -76,7 +76,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":0,
-    "yorigin":0,
+    "yorigin":-2,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

@@ -404,16 +404,16 @@ function scr_game_text(_text_id)
 			if (!instance_exists(obj_ramb_silhouette)) instance_create_depth(0, 0, -9700, obj_ramb_silhouette);
 			scr_text("* This...", "ramb");
 			scr_text("* None of this is right.", "ramb");
-			scr_text("* I'm definitely not...|* making Kris happy.", "ramb");
+			scr_text("* I'm definitely not... making Kris happy.", "ramb");
 			scr_text("* Does Kris even know I'm here...?|* 'Course not.", "ramb");
 			scr_text("* It's...", "ramb");
 			scr_text("* If I'm not making Kris happy, then...", "ramb");
-			scr_text("* My purpose is clearly...|* flexible.", "ramb");
+			scr_text("* My purpose is clearly... flexible.", "ramb");
 			scr_text("* When...", "ramb");
 			scr_text("* When will this nightmare end?", "ramb");
 			scr_text("* ...", "ramb");
 			scr_custom_call_after_textbox_delayed(function() {
-				with (obj_ramb_silhouette) sil_off(0.03);   // fades out, leaving pure black
+				with (obj_ramb_silhouette) sil_off();   // slowly fades out, leaving pure black
 			}, 0);
 		break;
 /*
