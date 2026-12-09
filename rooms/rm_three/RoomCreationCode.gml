@@ -1,7 +1,5 @@
 // Ramb on the roof above the top platform
 obj_ramb.tv_reflect = false;      // no TV here: he draws himself
-obj_ramb.x = 540;
-obj_ramb.y = 176;
 obj_ramb.face = "front";
 obj_ramb.expression = "happy";
 

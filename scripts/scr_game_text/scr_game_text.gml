@@ -419,7 +419,8 @@ function scr_game_text(_text_id)
 			scr_custom_call_after_textbox_delayed(function() {
 				room_goto(rm_three);                    // ~3s fade + ~1s of black, then Chapter 5
 			}, 230);
-			
+		break;
+		
 		case "self_20":
 			scr_text("* Huh...", "ramb");
 			scr_text("* Where am I... now...?", "ramb");
