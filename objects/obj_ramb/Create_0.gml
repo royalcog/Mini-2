@@ -18,7 +18,7 @@ heads = {
     happy:   { front: spr_ramb_head_happy_front,   back: spr_ramb_head_back },
     surprised: { front: spr_ramb_head_surprised, back: spr_ramb_head_back },
 	annoyed: { front: spr_ramb_head_annoyed, back: spr_ramb_head_back },
-	look_up: { front: spr_ramb_head_back_up, back: spr_ramb_head_back },
+	look_up: { front: spr_ramb_head_surprised, back: spr_ramb_head_back_up },
 };
 bodies = { front: spr_ramb_body_front, back: spr_ramb_body_back };
 expression = "happy";

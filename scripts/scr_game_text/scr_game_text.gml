@@ -97,7 +97,6 @@ function scr_game_text(_text_id)
 			scr_text("* You wanted Kris to come in here, so...", "ramb");
 			scr_text("* Had to make do.", "ramb");
 			scr_text("Good.", "eram");
-			scr_text("Not perfect, however, but...", "eram");
 			scr_text("* ...", "ramb");
 			scr_text("* Kris will be here soon, assuming they get T-Rank.", "ramb");
 			scr_text("Have you seen to", "eram");
@@ -113,7 +112,9 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_5":
-			scr_text("* Board 2.", "ramb");
+			scr_text("* There.|* Board 2's set up..", "ramb");
+			scr_text("* Bit of a rush, what with it being unplanned, and all...", "ramb");
+			scr_text("Good.|* Not perfect, but it's sufficient.", "eram");
 			scr_text("* It's...", "ramb");
 			scr_text("I will be waiting.", "eram");
 			scr_text("Kris knows there is something more to this game.", "eram");
@@ -345,7 +346,8 @@ function scr_game_text(_text_id)
 			scr_text("* Where are we?", "ramb");
 			scr_text("* Look above you.", "friend");
 			scr_custom_call_after_textbox_delayed(function() {
-				obj_ramb.face = "back";   // he turns around to look up
+				obj_ramb.face = "back";
+				obj_ramb.expression = "look_up";   // turns around and looks up
 			}, 20);
 		break;
 		
@@ -377,12 +379,13 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_17":
-			scr_text("* What the...", "ramb");
+			scr_text("* What the", "ramb");
+				scr_text_interrupt();     // cut off mid-line...
 			scr_custom_call_after_textbox_delayed(function() {
-				with (obj_melt_in) fountain_sound_start();   // the Titan forming
+				with (obj_melt_in) fountain_sound_start();   // ...straight into the fountain being created
 			}, 0);
 		break;
-
+		
 		case "self_18":
 			scr_text("* That...", "ramb");
 			scr_text("* That thing'll flatten 'em, you...", "ramb");
@@ -391,6 +394,27 @@ function scr_game_text(_text_id)
 			scr_text("* So you have enough time to finish making these Prophecy glasses.", "friend");
 			scr_text("* Let's get a move on, shall we?", "friend");
 			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				if (!instance_exists(obj_blackout)) instance_create_depth(0, 0, -9600, obj_blackout);
+				with (obj_blackout) fade(1, 90);   // fade to black
+			}, 20);
+		break;
+		
+		case "self_19":
+			if (!instance_exists(obj_ramb_silhouette)) instance_create_depth(0, 0, -9700, obj_ramb_silhouette);
+			scr_text("* This...", "ramb");
+			scr_text("* None of this is right.", "ramb");
+			scr_text("* I'm definitely not...|* making Kris happy.", "ramb");
+			scr_text("* Does Kris even know I'm here...?|* 'Course not.", "ramb");
+			scr_text("* It's...", "ramb");
+			scr_text("* If I'm not making Kris happy, then...", "ramb");
+			scr_text("* My purpose is clearly...|* flexible.", "ramb");
+			scr_text("* When...", "ramb");
+			scr_text("* When will this nightmare end?", "ramb");
+			scr_text("* ...", "ramb");
+			scr_custom_call_after_textbox_delayed(function() {
+				with (obj_ramb_silhouette) sil_off(0.03);   // fades out, leaving pure black
+			}, 0);
 		break;
 /*
 

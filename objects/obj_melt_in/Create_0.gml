@@ -1,13 +1,16 @@
 // the fountain's light carries on from the church's clock; its sound waits for "What the..."
-var _pos = scr_fountain_time();
-fountain = -1;
+sound_from = 0;   // where in snd_titanfountain to start (seconds): 0 = the very top
 
-// starts the Titan sound at wherever the scene's clock is now
+fountain_pos = function() {
+    if (sound_t0 < 0) return hold_pos;
+    return max(hold_pos, sound_from + (current_time - sound_t0) / 1000);
+};
+
 fountain_sound_start = function() {
-    var _p = scr_fountain_time();
-    if (fountain == -1 && _p < 19.29) {
+    if (fountain == -1) {
         fountain = audio_play_sound(snd_titanfountain, 1, false);
-        audio_sound_set_track_position(fountain, _p);
+        audio_sound_set_track_position(fountain, sound_from);
+        sound_t0 = current_time;
     }
 };
 glow_a   = scr_fountain_glow(_pos);

@@ -1,0 +1,1 @@
+alpha = (alpha < alpha_to) ? min(alpha_to, alpha + rate) : max(alpha_to, alpha - rate);
