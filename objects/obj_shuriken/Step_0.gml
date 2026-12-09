@@ -16,25 +16,47 @@ switch (state) {
         y = hover_y + sin(t * 0.1) * 3;
         image_angle = sin(t * 0.15) * 6;
         if (t >= hover_time) {
-            state = "throw"; t = 0;
-            hspeed  = -9;             // left, like the original (it comes in from their right)
-            vspeed  = -5;             // little hop up first...
-            gravity = 0.3;            // ...then arcs down toward the party
+            state = "loop"; t = 0;
+            x0 = x; y0 = y;
             audio_play_sound(snd_heavyswing, 5, false);
         }
     break;
 
-    case "throw":
-        image_angle += 6;
+    case "loop": {
+        // quadratic curve: out to the right and up, curling back down
+        var _k  = min(1, t / loop_time);
+        var _e  = 1 - power(1 - _k, 2);                                  // fast out, slowing into the curl
+        var _p1x = x0 + loop_out * 1.4,  _p1y = y0 - loop_up * 1.6;      // the curve's pull point
+        var _p2x = x0 + loop_out * (1 - loop_back) + 40,  _p2y = y0 + loop_drop;
+        var _px = x, _py = y;
+        x = sqr(1 - _e) * x0 + 2 * (1 - _e) * _e * _p1x + sqr(_e) * _p2x;
+        y = sqr(1 - _e) * y0 + 2 * (1 - _e) * _e * _p1y + sqr(_e) * _p2y;
+        image_angle += 10;
         array_push(trail, { x: x, y: y, i: image_index, a: image_angle });
         if (array_length(trail) > 6) array_delete(trail, 0, 1);
-        if (x < -120 || y > room_height + 120) {
+        if (_k >= 1) {
+            state = "aim"; t = 0;
+            aim_dir = point_direction(_px, _py, x, y);   // leaves the curl the way it was already moving
+            aim_spd = aim_speed;
+        }
+    } break;
+
+    case "aim": {
+        // swings onto the party and speeds up
+        var _want = point_direction(x, y, target_x, target_y);
+        aim_dir += angle_difference(_want, aim_dir) * aim_turn;
+        aim_spd  = min(aim_max, aim_spd + aim_accel);
+        x += lengthdir_x(aim_spd, aim_dir);
+        y += lengthdir_y(aim_spd, aim_dir);
+        image_angle += 10;
+        array_push(trail, { x: x, y: y, i: image_index, a: image_angle });
+        if (array_length(trail) > 6) array_delete(trail, 0, 1);
+        if (x < -150 || y > room_height + 150) {
             state = "gone"; t = 0;
-            speed = 0; gravity = 0;
             drawn = false;
             trail = [];
         }
-    break;
+    } break;
 
     case "gone":
         if (t >= gone_wait) {

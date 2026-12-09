@@ -18,3 +18,6 @@ with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {
 // starts black, then fades in; dialogue is locked until it's visible
 instance_create_depth(0, 0, -9000, obj_haze_fade);
 instance_create_depth(0, 0, -9500, obj_glitch_pockets);
+
+// the sunset sky behind everything (between the map's BG layer at 300 and the black Background layer at 400)
+instance_create_depth(0, 0, 350, obj_castle_sky);
