@@ -331,7 +331,7 @@ function scr_game_text(_text_id)
 
 		case "self_14":
 			scr_text("* No...", "ramb");
-				scr_text_shake(0, 99);
+				scr_text_shake(1, 99);
 			scr_text("* NO", "ramb");
 				scr_text_shake(1, 99);
 				scr_text_interrupt();     // the scream cuts straight into the cutscene
@@ -368,7 +368,7 @@ function scr_game_text(_text_id)
 			scr_text("* Do they... need to see it?", "ramb");
 			scr_text("* It's very crucial, yes.", "friend");
 			scr_text("* ...", "ramb");
-			scr_text("* I'd suggest moving out of the way.", "friend");
+			scr_text("* Anyhoo, I'd suggest moving out of the way.", "friend");
 			scr_text("* Moving away from what", "ramb");
 				scr_text_interrupt();     // cut off by the sword
 			scr_custom_call_after_textbox_delayed(function() {
@@ -378,7 +378,6 @@ function scr_game_text(_text_id)
 		
 		case "self_17":
 			scr_text("* What the...", "ramb");
-				scr_text_interrupt();     // the Titan cuts him off
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_melt_in) fountain_sound_start();   // the Titan forming
 			}, 0);

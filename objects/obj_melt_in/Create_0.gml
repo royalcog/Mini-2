@@ -1,8 +1,6 @@
 // the fountain's light carries on from the church's clock; its sound waits for "What the..."
 var _pos = scr_fountain_time();
 fountain = -1;
-glow_a   = scr_fountain_glow(_pos);
-glow_col = scr_fountain_colour(_pos);
 
 // starts the Titan sound at wherever the scene's clock is now
 fountain_sound_start = function() {
