@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sng_crumblingtower_echo",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":142.28572,
+  "exportDir":"",
+  "name":"sng_crumblingtower_echo",
+  "parent":{
+    "name":"Mini #2",
+    "path":"folders/Songs/Mini #2.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sng_crumblingtower_echo.wav",
+  "volume":1.0,
+}
