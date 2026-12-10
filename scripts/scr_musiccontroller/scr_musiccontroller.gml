@@ -172,3 +172,19 @@ function scr_scene_song_pitch(_pitch, _frames = 240)
         }), [], _ctx.n);
     time_source_start(_ts);
 }
+
+// ---------------------------------------------------------------
+// Mini-2 TV scenes: sng_dumpofreedom gets a little lower and slower every time it comes back
+// ---------------------------------------------------------------
+#macro DUMP_PITCH_STEP 0.06   // how much lower/slower each new play is (0.06 = 6%)
+#macro DUMP_PITCH_MIN  0.5    // never goes below this
+
+/// starts the Dump song as a scene song; each call plays it a step lower/slower than the last
+/// (self_2 resets the count, so a fresh run always starts at normal pitch)
+function scr_dump_song_start(_fade_ms = 2500)
+{
+    if (!variable_global_exists("dump_plays")) global.dump_plays = 0;
+    scr_scene_song_start(sng_dumpofreedom, _fade_ms);
+    audio_sound_pitch(global.scene_song, max(DUMP_PITCH_MIN, 1 - DUMP_PITCH_STEP * global.dump_plays));
+    global.dump_plays++;
+}

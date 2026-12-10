@@ -1225,7 +1225,8 @@ function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30, _song 
     scr_custom_call_after_textbox_delayed(method({ f: _in, song: _song }, function() {
         var _f = f;
         with (obj_gameshow_swordroute) tv_fade_in(_f);
-        if (song != noone) scr_scene_song_start(song, _f / 60 * 1000);   // back in with the room
+        if (song == sng_dumpofreedom) scr_dump_song_start(_f / 60 * 1000);       // back in with the room, a bit lower/slower
+        else if (song != noone) scr_scene_song_start(song, _f / 60 * 1000);
     }), _lead + 26 + _out + _hold);
 
     scr_custom_call_after_textbox_delayed(function() {

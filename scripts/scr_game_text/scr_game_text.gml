@@ -39,7 +39,8 @@ function scr_game_text(_text_id)
 				scr_text_tv_stay_on();
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_in(150);
-				scr_scene_song_start(sng_dumpofreedom, 2500);   // TV scenes: comes in with the room
+				global.dump_plays = 0;                          // first play of the run: normal pitch
+				scr_dump_song_start(2500);                      // TV scenes: comes in with the room
 			}, 60);
 		break;
 		
@@ -113,9 +114,9 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_5":
-			scr_text("* There.|* Board 2's set up..", "ramb");
+			scr_text("* There.|* Board 2's set up...", "ramb");
 			scr_text("* Bit of a rush, what with it being unplanned, and all...", "ramb");
-			scr_text("Good.|* Not perfect, but it's sufficient.", "eram");
+			scr_text("Good.|Not perfect, but it's sufficient.", "eram");
 			scr_text("* It's...", "ramb");
 			scr_text("I will be waiting.", "eram");
 			scr_text("Kris knows there is something more to this game.", "eram");
@@ -221,7 +222,7 @@ function scr_game_text(_text_id)
 			if (!instance_exists(obj_void_atmos)) instance_create_depth(0, 0, 10, obj_void_atmos);
 			scr_scene_song_start(sng_inmemoriam, 4000, 0.2);   // first flashback: quiet, normal speed
 			scr_text("* Games...", "ramb");
-			scr_text("* It's all just...|* been games...", "ramb");
+			scr_text("* It's all just... been games...", "ramb");
 			scr_text("* There's no...", "ramb");
 			scr_text("* There's no telling who'll play 'em, but...", "ramb");
 			scr_text("* When you're not the one in control...", "ramb");
