@@ -16,5 +16,5 @@ with (instance_create_depth(0, 0, -14000, obj_dream_overlay)) {
 }
 
 // black, then a slow fade into the haze
-instance_create_depth(0, 0, -9000, obj_haze_fade);
+with (instance_create_depth(0, 0, -9000, obj_haze_fade)) song = sng_crumblingtower_echo;
 instance_create_depth(0, 0, -9500, obj_glitch_pockets);

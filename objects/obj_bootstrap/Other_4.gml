@@ -176,11 +176,4 @@ if (instance_exists(_gerson))
 
 */
 
-// 4. Room music
-// sng_asgorecastle in the opening room, only the very first time
-// (rm_zero gets revisited after the flashback, and there's no music from then on)
-if (room == rm_zero && !variable_global_exists("scene_song_started"))
-{
-    global.scene_song_started = true;
-    scr_scene_song_start(sng_asgorecastle, 2000);
-}
+// 4. Room music: none here. Each Mini-2 scene starts its own song (see scr_game_text / room creation code)

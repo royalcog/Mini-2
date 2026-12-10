@@ -42,7 +42,23 @@ make_noise = function() {
 };
 
 // slow fade out by default (0.006 = about 3 seconds)
-sil_off = function(_speed = 0.006) { sil_target = 0; sil_speed = _speed; };
+// music: only plays while the silhouette is up. fades in with him, fades out with him
+song      = sng_insomememory;
+song_gain = 1;
+song_inst = noone;
+if (song != noone) {
+    scr_scene_song_start(song, 1500, song_gain);
+    song_inst = global.scene_song;
+}
+
+// slow fade out by default (0.006 = about 3 seconds); the song fades out over the same time
+sil_off = function(_speed = 0.006) {
+    sil_target = 0;
+    sil_speed  = _speed;
+    if (song_inst != noone && global.scene_song == song_inst)
+        scr_scene_song_stop(sil_alpha / _speed / game_get_speed(gamespeed_fps) * 1000);
+    song_inst = noone;
+};
 
 // extra glitching on Ramb himself (off unless turned on)
 ramb_glitch = false;

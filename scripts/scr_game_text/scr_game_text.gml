@@ -39,6 +39,7 @@ function scr_game_text(_text_id)
 				scr_text_tv_stay_on();
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_in(150);
+				scr_scene_song_start(sng_dumpofreedom, 2500);   // TV scenes: comes in with the room
 			}, 60);
 		break;
 		
@@ -194,6 +195,7 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "ramb");
 			scr_custom_call_after_textbox_delayed(function() {
 				with (obj_gameshow_swordroute) tv_fade_out(90);
+				scr_scene_song_stop(1900);                       // last TV scene: out with the room
 			}, 30);
 		break;
 		
@@ -217,6 +219,7 @@ function scr_game_text(_text_id)
 		case "self_8":
 			with (obj_gameshow_swordroute) tv_silhouette(true);
 			if (!instance_exists(obj_void_atmos)) instance_create_depth(0, 0, 10, obj_void_atmos);
+			scr_scene_song_start(sng_inmemoriam, 4000, 0.2);   // first flashback: quiet, normal speed
 			scr_text("* Games...", "ramb");
 			scr_text("* It's all just...|* been games...", "ramb");
 			scr_text("* There's no...", "ramb");
@@ -278,19 +281,21 @@ function scr_game_text(_text_id)
 		case "self_10":
 			// faces close in a bit and start (slowly) circling; eerie music fades in quietly
 			with (obj_friend_circle) { fc_set(190, 125, 0.25, 0.01); max_on = 6; }
-			scr_scene_song_start(sng_inmemoriam, 4000, 0.35);
+			scr_scene_song_gain(0.28, 4000);   // a touch louder as they start circling
 			scr_text("* H-Hey...", "ramb");
 			scr_text("* Why are you...", "ramb");
 			scr_text("* Just stay still, friend.", "friend");
 			scr_text("* ...", "ramb");
 			scr_custom_call_after_textbox_delayed(function() {
-				scr_scene_song_gain(0.55, 4000);   // music creeps up a bit
-				scr_scene_song_pitch(1.05, 240);   // and speeds up slightly
+				scr_scene_song_gain(0.36, 4000);   // music creeps up a bit
+				scr_scene_song_pitch(1.04, 240);   // and speeds up slightly
 			}, 0);
 		break;
 
 		case "self_11":
 			with (obj_friend_circle) { fc_set(165, 110, 0.525, 0.012); max_on = 8; face_max = 0.5; }
+			scr_scene_song_gain(0.45, 3000);   // circling faster: music follows
+			scr_scene_song_pitch(1.09, 240);
 			scr_text("* S-Stay back, you lot.", "ramb");
 			scr_text("* You don't need to... do anything hasty...", "ramb");
 			scr_text("* I've done everything you asked me to...", "ramb");
@@ -305,8 +310,8 @@ function scr_game_text(_text_id)
 
 		case "self_12":
 			// music creeps up more; faces circle faster and close in, more of them showing
-			scr_scene_song_gain(0.8, 4000);
-			scr_scene_song_pitch(1.12, 300);
+			scr_scene_song_gain(0.6, 4000);
+			scr_scene_song_pitch(1.16, 300);
 			with (obj_friend_circle) { fc_set(140, 95, 0.8, 0.012); max_on = 8; face_max = 0.6; }
 			scr_text("* I c-can't... move...", "ramb");
 				scr_text_shake(1, 99);
@@ -397,6 +402,7 @@ function scr_game_text(_text_id)
 			scr_custom_call_after_textbox_delayed(function() {
 				if (!instance_exists(obj_blackout)) instance_create_depth(0, 0, -9600, obj_blackout);
 				with (obj_blackout) fade(1, 90);   // fade to black
+				scr_scene_song_stop(1500);
 			}, 20);
 		break;
 		
@@ -464,6 +470,7 @@ function scr_game_text(_text_id)
 				global.cutscene_lock = true;   // no Z until it's black
 				if (!instance_exists(obj_blackout)) instance_create_depth(0, 0, -9600, obj_blackout);
 				with (obj_blackout) fade(1, 90);   // fade to black
+				scr_scene_song_stop(1500);
 			}, 20);
 			scr_set_var_after_textbox_delayed(noone, "cutscene_lock", false, 20 + 90 + 30);   // black, a beat, then Z can go on
 		break;

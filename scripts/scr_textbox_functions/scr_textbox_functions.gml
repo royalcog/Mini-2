@@ -1211,18 +1211,21 @@ function scr_text_offscreen(_side = 1, _y_frac = 0.4)
 /// Scene break on the TV: fade out, hold black, fade back in.
 /// The next case still starts on Z, but only once the fade-in is done.
 /// (all in frames: 60 = 1 second)
-function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30)
+/// _song fades out with the room and starts again as it fades back in (noone = leave the music alone)
+function scr_tv_scene_break(_hold = 330, _out = 90, _in = 90, _lead = 30, _song = sng_dumpofreedom)
 {
     global.cutscene_lock = true;   // Z can't start the next case during the break
 
-    scr_custom_call_after_textbox_delayed(method({ f: _out }, function() {
+    scr_custom_call_after_textbox_delayed(method({ f: _out, song: _song }, function() {
         var _f = f;
         with (obj_gameshow_swordroute) tv_fade_out(_f);
+        if (song != noone) scr_scene_song_stop((26 + _f) / 60 * 1000);   // gone by the time it's black
     }), _lead);
 
-    scr_custom_call_after_textbox_delayed(method({ f: _in }, function() {
+    scr_custom_call_after_textbox_delayed(method({ f: _in, song: _song }, function() {
         var _f = f;
         with (obj_gameshow_swordroute) tv_fade_in(_f);
+        if (song != noone) scr_scene_song_start(song, _f / 60 * 1000);   // back in with the room
     }), _lead + 26 + _out + _hold);
 
     scr_custom_call_after_textbox_delayed(function() {
